@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-14T18:19:37.550948+00:00",
+  "checked_at": "2026-11-15T18:58:48.478993+00:00",
   "limitation": "Current redirects and title-filtered move logs are a bounded audit, not a complete historical title reconstruction. Logs can include unrelated former occupants of a title. Aliases are not merged. Counts remain exact-title pageviews.",
   "schema_version": 1,
   "series": [
@@ -9,7 +9,7 @@
       "created_at": "2022-02-11T04:11:05Z",
       "evidence": [
         {
-          "sha256": "7238750630004086f34a8ffcf31339638095a98011fc13d9e7de9f08cbb5e12f",
+          "sha256": "4855b02992f284d0b761e28a9abbdf09387c02a25404efe682701114365951d4",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Grand_Theft_Auto_VI&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -35,6 +35,7 @@
         "Baeluxe",
         "Before GTA 6",
         "Before GTA VI",
+        "Before Grand Theft Auto VI",
         "Before gta 6",
         "Before gta vi",
         "Boobie Ike",
@@ -195,7 +196,7 @@
       "created_at": "2004-10-20T13:57:37Z",
       "evidence": [
         {
-          "sha256": "cde1bc6053ca5d27b6e1d1b662f81d934420bf8d2534a4b3452689bf61d8e5b5",
+          "sha256": "020eda7dc573d83dcafd979dee33e5abd9bbcc1ba719668a415ddddc38b8086f",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Grand_Theft_Auto_V&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -391,7 +392,7 @@
       "created_at": "2012-08-11T04:09:41Z",
       "evidence": [
         {
-          "sha256": "1ec4da7a70d37a9f4501aa7a2f3a0640cd9c46037a54664ee4451b51e5f880a8",
+          "sha256": "d66e90e28b9aa666c01d34c69b29b80f242f8099bbd2e08592590d276576f266",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Cyberpunk_2077&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -960,7 +961,7 @@
       "created_at": "2016-06-14T19:06:41Z",
       "evidence": [
         {
-          "sha256": "6690f29a2c1c60bf5762fe24687a3cac2256cc4542dcd4058f0e1ddc84fac49b",
+          "sha256": "6d575ba7e72157cac966bfb7014586d4ea2acfb0253bacfef59b660c21614a68",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=God_of_War_%282018_video_game%29&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -997,7 +998,7 @@
       "created_at": "2020-09-16T20:57:07Z",
       "evidence": [
         {
-          "sha256": "c702c069fbf3498b0a41d415662142a952d16503e6c43fbcf21f3761a7870e14",
+          "sha256": "a077621fb78307a83f719e9bdae729c43eae82dba37d6698a00fa26b699721a9",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=God_of_War_Ragnar%C3%B6k&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -1165,7 +1166,7 @@
       "created_at": "2016-12-03T19:42:06Z",
       "evidence": [
         {
-          "sha256": "775af9ec067d5bad5bb09cdb8ed1765a846e29ac7f371304f49de7cd78a0a312",
+          "sha256": "4774e5a595197dc1f4b85f124610c5a3c4362035afc45fa132b17a051528758b",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=The_Last_of_Us_Part_II&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -1217,7 +1218,7 @@
       "created_at": "2016-06-14T02:14:17Z",
       "evidence": [
         {
-          "sha256": "d5d05a8cf8c3ae2cb7dcdc3b915c465261214130746764e59a12b4fe060c21f4",
+          "sha256": "bb27427305ed901dff5f27dcb65410d2bf83aedd1bd1c3925834d9a2af43c579",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Death_Stranding&prop=info%7Credirects&rdlimit=500"
         },
         {

@@ -1,15 +1,15 @@
 {
-  "as_of": "2026-11-14",
-  "csv": "snapshots/83275f99ebf7f06985b82d9955ada80f89add9662cd560ad9a2391e0b82a3f78/views.csv",
-  "dataset": "snapshots/83275f99ebf7f06985b82d9955ada80f89add9662cd560ad9a2391e0b82a3f78/dataset.json",
+  "as_of": "2026-11-15",
+  "csv": "snapshots/f74ba7e5fec00578e54f27d4acb5a515367c7c2a67c1948d3e218d5d55c62311/views.csv",
+  "dataset": "snapshots/f74ba7e5fec00578e54f27d4acb5a515367c7c2a67c1948d3e218d5d55c62311/dataset.json",
   "files_sha256": {
-    "dataset.json": "54eb194e7e6122dfc5237ab5f886a090c915e19463790409353d3a59eecfc682",
-    "health.json": "f20e7e2fc4fdf83ebe59c36878927abaa8bd3a1cf570eaf5309327f013dc82b7",
-    "manifest.json": "83275f99ebf7f06985b82d9955ada80f89add9662cd560ad9a2391e0b82a3f78",
-    "views.csv": "3ee66058910f1eca255040f15afe7551ca01b3a447c3abbbea5ac4c65b87587d"
+    "dataset.json": "ba0ae5aaeae737866583269ec45cd962d648f5265077fbf00e76937a6b103454",
+    "health.json": "da4e3420201fcf316ef4d514a6c14fcbf1ff489f3a0e5bb532552c487eb8d0fd",
+    "manifest.json": "f74ba7e5fec00578e54f27d4acb5a515367c7c2a67c1948d3e218d5d55c62311",
+    "views.csv": "ff46f7085ac6ad54814bd5f9e0126a6d266851e428baf75956dbf57cf38da335"
   },
-  "health": "snapshots/83275f99ebf7f06985b82d9955ada80f89add9662cd560ad9a2391e0b82a3f78/health.json",
-  "manifest": "snapshots/83275f99ebf7f06985b82d9955ada80f89add9662cd560ad9a2391e0b82a3f78/manifest.json",
+  "health": "snapshots/f74ba7e5fec00578e54f27d4acb5a515367c7c2a67c1948d3e218d5d55c62311/health.json",
+  "manifest": "snapshots/f74ba7e5fec00578e54f27d4acb5a515367c7c2a67c1948d3e218d5d55c62311/manifest.json",
   "schema_version": 1,
-  "snapshot_id": "83275f99ebf7f06985b82d9955ada80f89add9662cd560ad9a2391e0b82a3f78"
+  "snapshot_id": "f74ba7e5fec00578e54f27d4acb5a515367c7c2a67c1948d3e218d5d55c62311"
 }
