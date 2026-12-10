@@ -40,6 +40,15 @@
     {
       "analysis_id": "ac9b7f3377b5da780d71f4fb2adc45808aa6852e40e919bdab1396c446027ac1",
       "as_of": "2026-11-16",
+      "at": "2026-12-10T03:22:59.669447+00:00",
+      "message": "Incomplete gta-vi: 1 missing day(s), first 2026-12-09",
+      "run_url": "https://github.com/AnoopIbrampur/vice-observatory/actions/runs/48463899188",
+      "source_snapshot_id": "b64dd314c222d8a284ceab20f4c81c7aaacbc1901e4c75448317e5c9704ae5ca",
+      "status": "failed_retained_last_good"
+    },
+    {
+      "analysis_id": "ac9b7f3377b5da780d71f4fb2adc45808aa6852e40e919bdab1396c446027ac1",
+      "as_of": "2026-11-16",
       "at": "2026-12-08T02:21:53.183335+00:00",
       "message": "Incomplete gta-vi: 1 missing day(s), first 2026-12-07",
       "run_url": "https://github.com/AnoopIbrampur/vice-observatory/actions/runs/47970138886",
