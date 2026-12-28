@@ -46,3 +46,16 @@ Expansion protocol (2026-11-11), fixed before acquiring the added histories: inc
 Use small independently calculated examples, missing-date and zero-denominator cases, alignment boundary checks, future-mutation tests proving earlier predictions stay unchanged, and deterministic export replay. Re-read and verify Phase 1 provenance before analysis. Outputs include JSON, per-day prediction CSV, release-aligned CSV, a generated findings/benchmark report, and a versioned analysis pointer. Analysis pointers must identify their source snapshot; a data refresh makes previous analysis stale until explicitly regenerated.
 
 Do not mark Phase 2 complete until tests pass, outputs reproduce exactly, documented calculations match an independent check, and the checkpoint is pushed to the same public repository.
+
+## Amendment · 2026-12-28 · GTA VI launch window
+
+The text above is unchanged. This section was written before any GTA VI score was computed, but **after** its author had seen GTA VI's daily counts for 1 November through 27 December 2026. It is not a prospective test or a preregistration.
+
+Reason: the publisher announced on 19 November 2026 that GTA VI was available, and all 45 evaluation targets (5 November through 19 December 2026) are now observed. The original text excluded GTA VI because that window had not been observed.
+
+- Occurrence is established by the publisher's dated release announcement, not by the pageview spike.
+- Event windows and release-aligned indices already apply to a verified release under the rules above. They need no change. The before-window stays days -7 through -1, even though it contains pre-launch days with very high traffic.
+- The historical benchmark cohort stays closed: the 19 series released before the cohort was fixed on 2026-11-11. Any later release is excluded from its pooled, macro-average and release-group figures, so those results do not change.
+- GTA VI is scored on its own with the same two methods, targets, context rules, regimes, MAE and WAPE. Its rows are published separately from the historical prediction rows.
+- No method, window, regime or metric was added or tuned for GTA VI. One launch supports no claim about future launches.
+- The launch-period counts were retrieved on 2026-12-28, after daily publication had been failing since 17 November. They were not collected day by day. Wikimedia had also revised some earlier GTA VI counts by then; each snapshot preserves the counts as retrieved.
