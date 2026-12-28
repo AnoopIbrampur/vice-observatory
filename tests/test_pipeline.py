@@ -224,6 +224,14 @@ class PublicationTests(unittest.TestCase):
         self.assertFalse((self.root / "data/.refresh.lock").exists())
         p.current_exports(self.root)
 
+    def test_unpublished_newest_day_reaches_the_caller_with_its_own_type(self):
+        self.acquire()
+        old = (self.root / "data/current.json").read_bytes()
+        with self.assertRaises(p.NotYetPublished) as caught:
+            p.refresh(self.root, date(2020, 1, 5), fetcher=lambda url: response(self.payload))
+        self.assertEqual(caught.exception.missing_days, 1)
+        self.assertEqual((self.root / "data/current.json").read_bytes(), old)
+
     def test_incomplete_and_html_response_never_replace_good_data(self):
         self.acquire()
         old = (self.root / "data/current.json").read_bytes()
