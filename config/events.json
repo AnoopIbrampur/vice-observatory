@@ -17,10 +17,10 @@
       "series_id": "gta-vi",
       "date": "2026-11-19",
       "kind": "release",
-      "status": "scheduled",
-      "label": "GTA VI scheduled launch",
-      "source_url": "https://ir.take2games.com/node/32311/pdf",
-      "verification": "Dated publisher press release explicitly states November 19, 2026."
+      "status": "occurred",
+      "label": "GTA VI launch",
+      "source_url": "https://ir.take2games.com/node/32696/pdf",
+      "verification": "Publisher press release dated November 19, 2026 announces the game is now available. Checked December 28, 2026."
     },
     {
       "id": "gta-v-console-release-2022",
@@ -260,7 +260,7 @@
       "status": "occurred",
       "label": "GTA VI pre-load announcement",
       "source_url": "https://www.rockstargames.com/VI/launch-trailer",
-      "verification": "Publisher video index explicitly dates pre-load announcement November 10, 2026; post window remains incomplete."
+      "verification": "Publisher video index explicitly dates pre-load announcement November 10, 2026."
     }
   ]
 }

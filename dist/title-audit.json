@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-16T22:22:15.578597+00:00",
+  "checked_at": "2026-12-28T23:52:37.725539+00:00",
   "limitation": "Current redirects and title-filtered move logs are a bounded audit, not a complete historical title reconstruction. Logs can include unrelated former occupants of a title. Aliases are not merged. Counts remain exact-title pageviews.",
   "schema_version": 1,
   "series": [
@@ -9,7 +9,7 @@
       "created_at": "2022-02-11T04:11:05Z",
       "evidence": [
         {
-          "sha256": "d9d48046872f2f1db0459686907278e492d7b2f6193975582ca575ab95f23b2c",
+          "sha256": "b2b9d25ee28423b286092f326cfca4137cbf7722839632dc7fca4b6cc4b2afaa",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Grand_Theft_Auto_VI&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -25,11 +25,8 @@
         "visible_move_in_requested_window"
       ],
       "incoming_redirects": [
-        "$CYBERLEEK",
-        "2022 Grand Theft Auto VI content leak",
-        "2022 Grand Theft Auto VI leak",
-        "2022 Grand Theft Auto content leak",
-        "2022 Grand Theft Auto leak",
+        "Abe Gonzalez",
+        "Aldo Méndez",
         "Bae Luxe",
         "Bae-Luxe",
         "Baeluxe",
@@ -42,97 +39,92 @@
         "Brian (Grand Theft Auto)",
         "Brian Heder",
         "Cal Hampton",
+        "Celess",
         "Characters of Grand Theft Auto VI",
-        "Child Support (Zenglen song)",
-        "CyberLeek",
-        "Cyberleak",
-        "Cyberleek",
-        "Development of Grand Theft Auto 6",
-        "Development of Grand Theft Auto VI",
+        "Cultural impact of GTA 6",
+        "Cultural impact of GTA VI",
+        "Cultural impact of Grand Theft Auto 6",
+        "Cultural impact of Grand Theft Auto VI",
+        "Danica Howard",
         "Draft:Grand Theft Auto VI",
         "Draft:Grand Theft Auto VI Leaks",
         "Draft:Untitled Grand Theft Auto game",
+        "Dre'Quan",
         "Dre'Quan Priest",
         "Dre'quan Priest",
         "DreQuan Priest",
         "Drequan Priest",
         "GTA 6",
-        "GTA 6 leak",
-        "GTA 6 leaks",
+        "GTA 6 cultural impact",
+        "GTA 6 reception",
         "GTA Six",
         "GTA VI",
-        "GTA VI Leak",
-        "GTA VI leaks",
+        "GTA VI cultural impact",
+        "GTA VI reception",
         "GTA six",
         "GTA6",
         "GTASix",
         "GTAVI",
+        "Gameplay of GTA 6",
+        "Gameplay of GTA VI",
+        "Gameplay of Grand Theft Auto 6",
+        "Gameplay of Grand Theft Auto VI",
+        "Giorgio Gallo",
         "Grand Theft Auto 6",
         "Grand Theft Auto 6 (game)",
+        "Grand Theft Auto 6 cultural impact",
+        "Grand Theft Auto 6 reception",
         "Grand Theft Auto Six",
-        "Grand Theft Auto VI Launch Trailer",
-        "Grand Theft Auto VI Trailer 1",
-        "Grand Theft Auto VI Trailer 2",
-        "Grand Theft Auto VI content leak",
-        "Grand Theft Auto VI leak",
-        "Grand Theft Auto VI leaks",
+        "Grand Theft Auto VI cultural impact",
+        "Grand Theft Auto VI reception",
         "Grand Theft Auto VI: The Goodtime State",
         "Grand Theft Auto VI: The Goodtime State - Vice City Collection",
         "Grand Theft Auto VI: The Goodtime State – Vice City Collection",
         "Grand Theft Auto Vi",
-        "Grand Theft Auto content leak",
         "Grand Theft Auto6",
         "Grand Theft AutoVI",
         "Grand theft auto 6",
         "Grand theft auto VI",
         "Grand theft auto vi",
         "Grandtheftauto6",
+        "Grassrivers",
         "Gta 6",
         "Gta VI",
         "Gta vi",
         "Gta6",
         "GtaVI",
         "Gtavi",
-        "Jason (Grand Theft Auto)",
-        "Jason Duval",
         "Jason Duval and Lucia Caminos",
-        "Jason Duvall",
         "Jason and Lucia",
-        "Leonida (Grand Theft Auto 6)",
-        "Leonida (Grand Theft Auto VI)",
-        "Leonida (Grand Theft Auto)",
-        "Leonida (state)",
-        "Leonida Keys",
+        "Jesse James Rose",
+        "Kelly County",
+        "Kordell",
+        "Kordell Grant",
+        "Krissy Celess",
+        "Leonard County",
         "Leonida Penitentiary",
         "List of characters in Grand Theft Auto VI",
-        "Lu Caminos",
-        "Lucia (Grand Theft Auto)",
-        "Lucia Caminos",
-        "Lucia Camiños",
-        "Lucia Camínos",
         "Lucia and Jason",
-        "Lucía Caminos",
-        "Lucía Camiños",
-        "Lucía Camínos",
-        "Lucía Camíños",
-        "Macca & Friends",
+        "Lummox County",
+        "Mariana County",
+        "Mia Caminos",
         "Michael Wiafe",
+        "Mike Forbs",
         "Mount Kalaga",
-        "Music of Grand Theft Auto VI",
-        "Oh, just fixing some leaks.",
+        "Mount Kalaga National Park",
+        "Only Raw",
         "Only Raw Records",
         "Port Gellhorn",
         "Project Americas",
+        "Project Leonida",
         "Raul Bautista",
         "Real Dimez",
-        "Rockstar Los Angeles",
-        "September 2022 Grand Theft Auto VI content leak",
-        "September 2022 Grand Theft Auto VI leak",
-        "September 2022 Grand Theft Auto content leak",
-        "September 2022 Grand Theft Auto leak",
+        "Reception of GTA 6",
+        "Reception of GTA VI",
+        "Reception of Grand Theft Auto 6",
+        "Reception of Grand Theft Auto VI",
         "Snapmatic",
-        "Teapotuberhacker",
-        "Zenglen"
+        "Vice-Dale County"
       ],
       "page_id": 70042775,
       "series_id": "gta-vi",
@@ -196,7 +188,7 @@
       "created_at": "2004-10-20T13:57:37Z",
       "evidence": [
         {
-          "sha256": "33c4787052b11ed96379a5e943b026bb58c1ef38f2dd0dce1a93cce6245ab42f",
+          "sha256": "383f29134f17ce9e249f2ebf22c17b28040c8425b28fdbc3728516eaaf71326d",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Grand_Theft_Auto_V&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -289,7 +281,9 @@
         "Sandy shores",
         "User:X201/Marketing for Grand Theft Auto V",
         "V (GTA)",
-        "V (Grand Theft Auto)"
+        "V (Grand Theft Auto)",
+        "Yee yee ass haircut",
+        "Yee-yee ass haircut"
       ],
       "page_id": 31795249,
       "series_id": "gta-v-2022",
@@ -301,7 +295,7 @@
       "created_at": "2016-10-17T20:08:39Z",
       "evidence": [
         {
-          "sha256": "30ebc04598d8d129745ba874c2710653d680f359132b987b7aac241191fdfe21",
+          "sha256": "6374552edf4e2586dca1e6894241b76294175c936442b77ebbb3d9b0ec943e12",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Red_Dead_Redemption_2&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -326,6 +320,7 @@
         "Red Dead 3",
         "Red Dead III",
         "Red Dead Redemption II",
+        "Red Dead Redemption ²",
         "Red Dead Revolver 3",
         "Red Dead Three",
         "Red dead redemption two"
@@ -392,7 +387,7 @@
       "created_at": "2012-08-11T04:09:41Z",
       "evidence": [
         {
-          "sha256": "9053676ef86673c11871594fd4466a517ce7b8a67ba467ee8108a850047d671c",
+          "sha256": "5efee2425fc1e67c208d090e93a56b64fb8dd7f2a4efc46ac90664d2d7069d6c",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Cyberpunk_2077&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -407,6 +402,7 @@
       "flags": [],
       "incoming_redirects": [
         "Adam Smasher",
+        "Arasaka Corporation",
         "CP 2077",
         "CP2077",
         "Cyberpunk 2",
@@ -416,6 +412,7 @@
         "Cyberpunk 2077 Ultimate Edition",
         "Cyberpunk 2077: Radio, Vol. 2 (Original Soundtrack)",
         "Cyberpunk 2077: Ultimate Edition",
+        "Cyberpunk: Night City Stories",
         "Development and release of Cyberpunk 2077",
         "Development of Cyberpunk 2077",
         "Johnny Silverhand",
@@ -433,7 +430,7 @@
       "created_at": "2019-06-09T21:22:10Z",
       "evidence": [
         {
-          "sha256": "652c987620129b0984297fa40731842a6becb52bc00adf0f601a07881d904021",
+          "sha256": "d2c75b35c80d99d32ddcace86f573ad0dd22b7b8c186d2f91f1e8e311ed8dd28",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Elden_Ring&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -472,7 +469,7 @@
       "created_at": "2017-10-30T16:33:42Z",
       "evidence": [
         {
-          "sha256": "eb5744f405c6e02813083ce65990853259e50e825672215ff8561de840829351",
+          "sha256": "fae6b9875f40c3fba9ac2931e93bb386b15d1b31031a3ac6524b8d0e59fa7547",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Ghost_of_Tsushima&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -503,7 +500,7 @@
       "created_at": "2017-01-13T04:35:30Z",
       "evidence": [
         {
-          "sha256": "6339ca1ad9db821c667bc10f97c6bc96d87c8a94b4beab1555d60fe3390cb768",
+          "sha256": "98ae41b5d9c75178e4a70a047228c16e173696033bc65f56978cb8cea84917e0",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Super_Mario_Odyssey&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -560,7 +557,7 @@
       "created_at": "2011-07-04T20:30:04Z",
       "evidence": [
         {
-          "sha256": "80d4d10a5c1fb8b097bcc63aa5e6dd54c3ce27782adcccef0da0a56922956af1",
+          "sha256": "9d2514a0d91d6d3f507b3bc1098f6fe76aec0fa63adad9774fb3951840c4f5fe",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=The_Legend_of_Zelda%3A_Breath_of_the_Wild&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -631,7 +628,7 @@
       "created_at": "2021-05-25T13:05:58Z",
       "evidence": [
         {
-          "sha256": "8ab6658e021f33614e90310253af8836884768ca928226a92993271a532c789c",
+          "sha256": "fb235a569a0acd3636cb48f594e4f023f2bf204142eba29cc1b2b6640e4aa012",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=The_Legend_of_Zelda%3A_Tears_of_the_Kingdom&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -685,7 +682,7 @@
       "created_at": "2019-06-11T16:47:29Z",
       "evidence": [
         {
-          "sha256": "36a7e05c90483531f2c70b0b3d09867197ebab54a84da89ee9bf844bb8eb638a",
+          "sha256": "2e9902832fce00ff6ee131f87ab97443f3797312aafd451dd2721f658bcff78d",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Animal_Crossing%3A_New_Horizons&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -736,7 +733,7 @@
       "created_at": "2018-06-12T16:22:10Z",
       "evidence": [
         {
-          "sha256": "35499146da04289b7d61d488d524c06219730cdb0c3aaa4307762bf58282e6bf",
+          "sha256": "707ac509901cb5e1a8e1a1359509cc491c5eccfe4dfe3bacc6b84d0f1b0e35c7",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Super_Smash_Bros._Ultimate&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -795,7 +792,7 @@
       "created_at": "2021-02-17T22:50:47Z",
       "evidence": [
         {
-          "sha256": "fcdfd1a07085e977af62aea0a98200d68516457182068d1958347021c6966ecf",
+          "sha256": "ffacec2d230f7688aae9834f227482f2c5abcc3d79ecf6305e69da05603a9543",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Splatoon_3&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -825,7 +822,7 @@
       "created_at": "2018-09-14T00:08:54Z",
       "evidence": [
         {
-          "sha256": "57487cab2e86a91333e9b7f1ff4ff6ab2ff1e95c79b7ea83e0e8375dd92c9ed3",
+          "sha256": "1afa9ae84a6ccf1a181781c857369884580754f1e53a5ab331110ca28aeba084",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Luigi%27s_Mansion_3&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -859,7 +856,7 @@
       "created_at": "2015-06-16T02:40:06Z",
       "evidence": [
         {
-          "sha256": "533e64f71791bd64e0901004cde937ee39bc19a5881b276fbc804c05cc19c0aa",
+          "sha256": "d47f19e628397fc4db2aee2900da11b6700068e8d65d6e6420a28b5737487267",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Horizon_Zero_Dawn&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -892,7 +889,7 @@
       "created_at": "2020-06-11T21:11:43Z",
       "evidence": [
         {
-          "sha256": "7ad2571d11f1608adf19c22ed42f175b7e144474a65d14b6b5397c27743a4e4d",
+          "sha256": "a8b84f5ef9b320456ee9617081fbebc13efd2fdfff64148f83c8b756e248e853",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Horizon_Forbidden_West&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -961,7 +958,7 @@
       "created_at": "2016-06-14T19:06:41Z",
       "evidence": [
         {
-          "sha256": "320d31b7a8291771e3694be14c8166badb4a59e1e93c7e125d0f19b6a342d282",
+          "sha256": "81abab79074f2d574bb4057ab702c614c9ee4893371c68d93c8b5588b843f881",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=God_of_War_%282018_video_game%29&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -998,7 +995,7 @@
       "created_at": "2020-09-16T20:57:07Z",
       "evidence": [
         {
-          "sha256": "528606450a7980560078324531614995a0587c64a15695eeeb60bf30b232199e",
+          "sha256": "f1d1a2cb2633f56b0f5c61ddcf7d476ea29017784ecd585565e013afbc641ab0",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=God_of_War_Ragnar%C3%B6k&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -1052,7 +1049,7 @@
       "created_at": "2016-06-19T08:51:11Z",
       "evidence": [
         {
-          "sha256": "5f55ee361e6f43a68c402889acb71d4e482b3f6d851662b7f1f1c9aa4289bc0d",
+          "sha256": "0526bf9a86d4314ed4598415845fe179249b5ece736fcb26f11e73721943a5a5",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Spider-Man_%282018_video_game%29&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -1166,7 +1163,7 @@
       "created_at": "2016-12-03T19:42:06Z",
       "evidence": [
         {
-          "sha256": "e5b002b691e10332c759f6e8f16975815c79ec7335c25c53550573f6c9759ad9",
+          "sha256": "de65e18857733cb9f06987eee1a421d26dd41419613d1f6718e6bc5dc74e4e6c",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=The_Last_of_Us_Part_II&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -1218,7 +1215,7 @@
       "created_at": "2016-06-14T02:14:17Z",
       "evidence": [
         {
-          "sha256": "d9277ef1a2e8977cb9cb8b1977ed41eecf1937dc9f59de8637702e3c921c7523",
+          "sha256": "d856896374047f2c548a905b106c76539414551ff5e2ac920f8188dca1d11552",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Death_Stranding&prop=info%7Credirects&rdlimit=500"
         },
         {

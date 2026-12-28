@@ -1,6 +1,6 @@
 # Phase 2 findings and retrospective benchmark
 
-Analysis date: 2026-11-16 (UTC; current day excluded). Source snapshot: `b64dd314c222d8a284ceab20f4c81c7aaacbc1901e4c75448317e5c9704ae5ca`.
+Analysis date: 2026-12-28 (UTC; current day excluded). Source snapshot: `38e2ed242f4ddfa3a64c8695197c628c936bb1a2e78f03abb8f1548640d90842`.
 
 Generated from verified saved observations under the fixed [analysis protocol](https://github.com/AnoopIbrampur/vice-observatory/blob/main/docs/ANALYSIS_PROTOCOL.md). Exact protocol bytes are archived alongside each analysis snapshot. This is descriptive analysis and a retrospective benchmark, not a prospective forecast record.
 
@@ -10,7 +10,7 @@ The latest value and week change below refer to each series' own final observed 
 
 | Series | Last observed | Daily views | Trailing 7-day mean | Change vs previous complete 7 days |
 | --- | --- | ---: | ---: | ---: |
-| Grand Theft Auto VI | 2026-11-15 | 82,149 | 67,754.4 | 143.5% |
+| Grand Theft Auto VI | 2026-12-27 | 25,712 | 28,108.4 | -21.9% |
 | GTA V · 2022 console re-release | 2022-06-13 | 4,124 | 4,720.6 | 7.9% |
 | Red Dead Redemption 2 | 2019-01-24 | 11,805 | 13,517.6 | -12.3% |
 | Cyberpunk 2077 | 2021-03-10 | 5,294 | 5,533.0 | -4.5% |
@@ -31,7 +31,7 @@ The latest value and week change below refer to each series' own final observed 
 | The Last of Us Part II | 2020-09-17 | 6,750 | 6,315.9 | -7.6% |
 | Death Stranding | 2020-02-06 | 5,326 | 5,464.0 | 2.2% |
 
-GTA VI's complete-week comparison uses 2026-11-09 through 2026-11-15 against 2026-11-02 through 2026-11-08. It measures attention to this article only.
+GTA VI's complete-week comparison uses 2026-12-21 through 2026-12-27 against 2026-12-14 through 2026-12-20. It measures attention to this article only.
 
 ## Release comparison availability
 
@@ -39,7 +39,7 @@ Index = 100 × daily views / mean views on release-relative days -28 through -8 
 
 | Series | Release date | Release type | Baseline coverage | Baseline mean | Index status |
 | --- | --- | --- | ---: | ---: | --- |
-| Grand Theft Auto VI | 2026-11-19 (scheduled) | original_launch | 21/21 | 26,908.5 | available |
+| Grand Theft Auto VI | 2026-11-19 (released) | original_launch | 21/21 | 26,988.6 | available |
 | GTA V · 2022 console re-release | 2022-03-15 (released) | console_rerelease | 21/21 | 6,655.8 | available |
 | Red Dead Redemption 2 | 2018-10-26 (released) | original_launch | 21/21 | 23,087.4 | available |
 | Cyberpunk 2077 | 2020-12-10 (released) | original_launch | 21/21 | 31,726.2 | available |
@@ -60,7 +60,7 @@ Index = 100 × daily views / mean views on release-relative days -28 through -8 
 | The Last of Us Part II | 2020-06-19 (released) | original_launch | 21/21 | 15,778.2 | available |
 | Death Stranding | 2019-11-08 (released) | original_launch | 21/21 | 14,407.4 | available |
 
-GTA VI has 94 unobserved future dates in the fixed -90 to +90 comparison range. They contain nulls, not extrapolated values. Its scheduled release is not marked as having occurred.
+GTA VI has 52 unobserved future dates in the fixed -90 to +90 comparison range. They contain nulls, not extrapolated values.
 
 ## Event-window associations
 
@@ -69,7 +69,7 @@ Compare seven days before an event against event day through day +6. Scheduled e
 | Event | Date | Status | Before coverage | After coverage | Mean change |
 | --- | --- | --- | ---: | ---: | ---: |
 | [November 2026 launch date announced](https://www.rockstargames.com/newswire/article/ak3ak31a49a221/grand-theft-auto-vi-is-now-set-to-launch-november-19-2026) | 2025-11-06 | available | 7/7 | 7/7 | 261.6% |
-| [GTA VI scheduled launch](https://ir.take2games.com/node/32311/pdf) | 2026-11-19 | scheduled | 4/7 | 0/7 | Unavailable |
+| [GTA VI launch](https://ir.take2games.com/node/32696/pdf) | 2026-11-19 | available | 7/7 | 7/7 | 140.9% |
 | [GTA V PS5 / Xbox Series console re-release](https://ir.take2games.com/node/28526/pdf) | 2022-03-15 | available | 7/7 | 7/7 | 12.4% |
 | [Red Dead Redemption 2 console launch](https://www.rockstargames.com/newswire/article/4k412883895ka4/red-dead-redemption-2-now-available) | 2018-10-26 | available | 7/7 | 7/7 | 155.9% |
 | [Cyberpunk 2077 launch](https://www.cdprojekt.com/en/media/news/cyberpunk-2077-is-out-now/) | 2020-12-10 | available | 7/7 | 7/7 | 88.7% |
@@ -92,12 +92,12 @@ Compare seven days before an event against event day through day +6. Scheduled e
 | [GTA VI Trailer 1](https://www.rockstargames.com/VI/launch-trailer) | 2023-12-04 | available | 7/7 | 7/7 | 168,250.3% |
 | [GTA VI Trailer 2](https://www.rockstargames.com/VI/trailer-2) | 2025-05-06 | available | 7/7 | 7/7 | 107.3% |
 | [GTA VI extended gameplay look](https://www.rockstargames.com/VI/launch-trailer) | 2026-08-27 | available | 7/7 | 7/7 | 117.5% |
-| [GTA VI launch trailer](https://www.rockstargames.com/VI/launch-trailer) | 2026-10-15 | available | 7/7 | 7/7 | 60.7% |
-| [GTA VI pre-load announcement](https://www.rockstargames.com/VI/launch-trailer) | 2026-11-10 | incomplete | 7/7 | 6/7 | Unavailable |
+| [GTA VI launch trailer](https://www.rockstargames.com/VI/launch-trailer) | 2026-10-15 | available | 7/7 | 7/7 | 62.1% |
+| [GTA VI pre-load announcement](https://www.rockstargames.com/VI/launch-trailer) | 2026-11-10 | available | 7/7 | 7/7 | 152.8% |
 
 ## Historical forecasting benchmark
 
-Fixed targets: days -14 through +30 around each historical release. Earlier dates supply context. Yesterday uses t-1; trailing-week uses t-7 through t-1. Both methods are scored on the same dates. Nothing is fitted or tuned. GTA VI is excluded because its launch window has not been observed.
+Fixed targets: days -14 through +30 around each historical release. Earlier dates supply context. Yesterday uses t-1; trailing-week uses t-7 through t-1. Both methods are scored on the same dates. Nothing is fitted or tuned. The cohort is the 19 series released before it was fixed on 2026-11-11; later launches are scored separately and never pooled with it.
 
 | Series | Targets | Yesterday MAE | Trailing-week MAE | Yesterday WAPE | Trailing-week WAPE | Lower MAE |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
@@ -189,9 +189,20 @@ Equal-game macro WAPE: yesterday 19.5%; trailing-week 42.4%.
 | Death Stranding | launch_days | 3 | 60,589.3 | 122,167.0 |
 | Death Stranding | post_launch | 28 | 6,518.0 | 23,894.7 |
 
+## Grand Theft Auto VI launch window, scored separately
+
+Same methods and fixed targets (2026-11-05 through 2026-12-19): 45/45 dates scored. The scoring decision came after the daily counts had been seen, so this is retrospective, not a prospective test. It is not included in any historical figure above.
+
+| Window | Days | Yesterday MAE | Trailing-week MAE | Yesterday WAPE | Trailing-week WAPE |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| full window | 45 | 35,293.2 | 77,049.5 | 28.7% | 62.8% |
+| pre_launch | 14 | 36,001.4 | 53,017.1 | 36.8% | 54.1% |
+| launch_days | 3 | 195,828.0 | 320,124.4 | 34.9% | 57.0% |
+| post_launch | 28 | 17,738.9 | 63,022.0 | 20.1% | 71.5% |
+
 ## Interpretation and limits
 
-- The score tables describe these three selected historical windows. They do not establish generalization or significance across unseen launches.
+- The benchmark tables describe 19 selected historical windows. They do not establish generalization or significance across unseen launches.
 - Launch-day spikes are a different regime from ordinary traffic; see the separate launch-days scores rather than relying on an average alone.
 - A smoother descriptive chart is not automatically a better next-day prediction. Report whichever method actually has lower error in each fixed window.
 - GTA V 2022 is a console re-release and the underlying article covers the whole game. Platform-specific interest cannot be isolated.
