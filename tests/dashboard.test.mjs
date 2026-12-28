@@ -187,13 +187,13 @@ test('context does not mutate or recalculate the fixed backend event comparison'
 });
 test('launch context orders measured launches and exposes the busy week before',()=>{
   const point=(relative_day,date,views)=>({relative_day,date,views,index_100:views,state:'observed'});
-  const event=(series_id,percent_change,extra={})=>({id:series_id+'-release',series_id,kind:'release',date:'2024-01-03',analysis_status:'available',percent_change,before:{start:'2024-01-01',end:'2024-01-02'},...extra});
+  const event=(series_id,percent_change,extra={})=>({id:series_id+'-release',series_id,kind:'release',date:'2024-01-03',analysis_status:'available',percent_change,before:{start:'2024-01-01',end:'2024-01-02'},after:{mean_views:series_id==='vi'?900:100},...extra});
   const analysis={
     series:[{id:'vi',release_status:'released',summary:{peak:{dates:['2024-01-03']}},comparison:{points:[point(-2,'2024-01-01',10),point(-1,'2024-01-02',80),point(0,'2024-01-03',500),{relative_day:1,date:'2024-01-04',views:null,index_100:null,state:'future'}]}}],
     events:[event('low',20),event('vi',50),event('high',90),event('waiting',null,{analysis_status:'scheduled'}),event('port',300,{kind:'rerelease'})]};
   const launch=launchContext(analysis,'vi');
   assert.deepEqual(launch.measured.map(item=>item.series_id),['high','vi','low']);
-  assert.equal(launch.rank,2);assert.equal(launch.busiest.date,'2024-01-02');
+  assert.equal(launch.rank,2);assert.equal(launch.volumeRank,1);assert.equal(launch.busiest.date,'2024-01-02');
   assert.equal(launch.latest.relative_day,0);assert.equal(launch.isPeak,true);
   analysis.series[0].release_status='scheduled';assert.equal(launchContext(analysis,'vi'),null);
 });

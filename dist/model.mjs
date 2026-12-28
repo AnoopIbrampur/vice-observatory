@@ -133,7 +133,8 @@ export function launchContext(analysis, seriesId) {
   const day=observed.find(point=>point.relative_day===0),latest=observed.at(-1);
   const before=observed.filter(point=>point.date>=event.before.start&&point.date<=event.before.end);
   const busiest=before.reduce((best,point)=>!best||point.views>best.views?point:best,null);
-  return {series,event,measured,rank:index+1,day,latest,busiest,isPeak:series.summary.peak.dates.includes(event.date)};
+  const volumeRank=1+measured.filter(item=>item.after.mean_views>event.after.mean_views).length;
+  return {series,event,measured,rank:index+1,volumeRank,day,latest,busiest,isPeak:series.summary.peak.dates.includes(event.date)};
 }
 
 export async function loadPublished(fetcher=fetch, remote='') {

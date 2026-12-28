@@ -76,14 +76,14 @@ function renderLaunch() {
   const launch=launchContext(bundle.analysis,'gta-vi');
   $('launch').hidden=!launch;
   if(!launch)return;
-  const {event,series,measured,rank,day,latest,busiest,isPeak}=launch,baseline=series.comparison.baseline;
+  const {event,series,measured,rank,volumeRank,day,latest,busiest,isPeak}=launch,baseline=series.comparison.baseline;
   $('launch-metrics').innerHTML=[
     ['LAUNCH-DAY VIEWS',number(day.views),`${dateLabel(day.date)}${isPeak?' · highest day on record here':''}`],
     ['LAUNCH DAY VS BASELINE',day.index_100==null?'Unavailable':`${number(day.index_100/100,1)}×`,`Baseline ${number(baseline.mean_views)} views a day`],
     ['LAUNCH WEEK VS WEEK BEFORE',percent(event.percent_change),`${rank} of ${measured.length} original launches, highest first`],
     ['LATEST INDEX',number(latest.index_100),`Day +${latest.relative_day} · baseline = 100`]
   ].map(([label,value,note])=>`<div class="metric"><span class="metric-label">${e(label)}</span><span class="metric-value">${e(value)}</span><span class="metric-note">${e(note)}</span></div>`).join('');
-  $('launch-note').textContent=`The week before launch was already busy: ${dateLabel(busiest.date)} alone drew ${number(busiest.views)} views. That lifts the “before” average and limits the percentage. The seven-day windows were fixed before launch and have not been moved.`;
+  $('launch-note').textContent=`By raw views, launch week ranks ${volumeRank} of ${measured.length}. The week before launch was already busy: ${dateLabel(busiest.date)} alone drew ${number(busiest.views)} views. That lifts the “before” average and limits the percentage. The seven-day windows were fixed before launch and have not been moved.`;
   const widest=Math.max(...measured.map(item=>Math.abs(item.percent_change)));
   $('launch-table').innerHTML=`<table><caption>Mean daily views, launch day through day +6, against the seven days before. Highest change first.</caption><thead><tr><th scope="col">Original launch</th><th scope="col">Week before</th><th scope="col">Launch week</th><th scope="col">Change</th></tr></thead><tbody>${measured.map(item=>{
     const game=bundle.analysis.series.find(entry=>entry.id===item.series_id);
