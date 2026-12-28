@@ -33,7 +33,7 @@ Project owner: Anoop Ibrampur. Implementation was AI-assisted with Codex. Presen
 
 ## A 45-second project explanation
 
-“I wanted to turn GTA VI launch discussion into something measurable, so I created an observatory around daily Wikipedia article views. The interesting part was making the evidence inspectable: preserved raw inputs, explicit missing/future values, a fixed comparison baseline, and a browser that checks source and analysis versions before displaying numbers. I compared yesterday's count with a trailing-week predictor on three historical releases; yesterday was better overall, but I kept the regime where that wasn't true. CI also caught a Python-version difference in floating-point totals, which led to a more reproducible calculation.”
+“I wanted to turn GTA VI launch discussion into something measurable, so I created an observatory around daily Wikipedia article views. The interesting part was making the evidence inspectable: preserved raw inputs, explicit missing/future values, a fixed comparison baseline, and a browser that checks source and analysis versions before displaying numbers. I compared yesterday's count with a trailing-week predictor on 19 historical releases; yesterday was better overall, but I kept the regime where that wasn't true. CI also caught a Python-version difference in floating-point totals, which led to a more reproducible calculation.”
 
 ## Questions worth being able to answer
 
