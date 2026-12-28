@@ -1,6 +1,6 @@
-import {IDS,COLORS,DASHES,DAY,number,percent,dateLabel,compact,escapeHtml as e,parseState,stateQuery,selectedDates,selectedGames,comparisonAvailability,segments,safeEvidence,loadBundle,loadPublished,filterEvents} from './model.mjs?v=7';
+import {IDS,COLORS,DASHES,DAY,number,percent,dateLabel,compact,escapeHtml as e,parseState,stateQuery,selectedDates,selectedGames,comparisonAvailability,segments,safeEvidence,loadBundle,loadPublished,filterEvents,launchContext} from './model.mjs?v=8';
 
-import {createEventInvestigator} from './investigation.mjs?v=7';
+import {createEventInvestigator} from './investigation.mjs?v=8';
 
 const $ = id => document.getElementById(id);
 const NS = 'http://www.w3.org/2000/svg';
@@ -29,7 +29,7 @@ function drawLine(svg,points,getX,getY,scales,color,dash='') {const d=segments(p
 function renderOverview() {
   const summary=vi.summary, change=summary.week_change.percent;
   const scheduledDays=Math.round((Date.parse(vi.release_date)-Date.parse(bundle.data.as_of))/DAY);
-  const fourth=vi.release_status==='scheduled' && scheduledDays>0 ? [number(scheduledDays)+' days','TO SCHEDULED LAUNCH',dateLabel(vi.release_date)+' · at snapshot date'] : [dateLabel(vi.release_date),'RELEASE DATE',vi.release_status==='scheduled'?'Scheduled · occurrence unverified':'Verified historical release'];
+  const fourth=vi.release_status==='scheduled' && scheduledDays>0 ? [number(scheduledDays)+' days','TO SCHEDULED LAUNCH',dateLabel(vi.release_date)+' · at snapshot date'] : [dateLabel(vi.release_date),'RELEASE DATE',vi.release_status==='scheduled'?'Scheduled · occurrence unverified':'Verified by the publisher'];
   $('metrics').innerHTML=[['LATEST DAILY VIEWS',number(summary.latest_views),dateLabel(summary.observed_end)+' · UTC'],['7-DAY AVERAGE',number(summary.trailing_7_day_mean),'Mean daily article pageviews'],['7-DAY CHANGE',percent(change),'vs immediately preceding 7 days'],[fourth[1],fourth[0],fourth[2]]].map(([label,value,note],i)=>`<div class="metric"><span class="metric-label">${e(label)}</span><span class="metric-value ${i===2&&change>0?'positive':''}">${e(value)}</span><span class="metric-note">${e(note)}</span></div>`).join('');
   $('snapshot-badge').textContent=`SNAPSHOT · ${dateLabel(summary.observed_end).toUpperCase()}`;
   const age=Math.floor((Date.now()-Date.parse(bundle.data.collected_at))/DAY);
@@ -72,6 +72,24 @@ function inspect(scales) {
   $('inspection-dot').setAttribute('cx',x);$('inspection-dot').setAttribute('cy',scales.y(value??0));$('inspection-dot').setAttribute('fill',state.metric==='mean'?COLORS[2]:COLORS[0]);$('inspection-dot').style.display=value==null?'none':'';
 }
 
+function renderLaunch() {
+  const launch=launchContext(bundle.analysis,'gta-vi');
+  $('launch').hidden=!launch;
+  if(!launch)return;
+  const {event,series,measured,rank,day,latest,busiest,isPeak}=launch,baseline=series.comparison.baseline;
+  $('launch-metrics').innerHTML=[
+    ['LAUNCH-DAY VIEWS',number(day.views),`${dateLabel(day.date)}${isPeak?' · highest day on record here':''}`],
+    ['LAUNCH DAY VS BASELINE',day.index_100==null?'Unavailable':`${number(day.index_100/100,1)}×`,`Baseline ${number(baseline.mean_views)} views a day`],
+    ['LAUNCH WEEK VS WEEK BEFORE',percent(event.percent_change),`${rank} of ${measured.length} original launches, highest first`],
+    ['LATEST INDEX',number(latest.index_100),`Day +${latest.relative_day} · baseline = 100`]
+  ].map(([label,value,note])=>`<div class="metric"><span class="metric-label">${e(label)}</span><span class="metric-value">${e(value)}</span><span class="metric-note">${e(note)}</span></div>`).join('');
+  $('launch-note').textContent=`The week before launch was already busy: ${dateLabel(busiest.date)} alone drew ${number(busiest.views)} views. That lifts the “before” average and limits the percentage. The seven-day windows were fixed before launch and have not been moved.`;
+  const widest=Math.max(...measured.map(item=>Math.abs(item.percent_change)));
+  $('launch-table').innerHTML=`<table><caption>Mean daily views, launch day through day +6, against the seven days before. Highest change first.</caption><thead><tr><th scope="col">Original launch</th><th scope="col">Week before</th><th scope="col">Launch week</th><th scope="col">Change</th></tr></thead><tbody>${measured.map(item=>{
+    const game=bundle.analysis.series.find(entry=>entry.id===item.series_id);
+    return `<tr${item===event?' class="current"':''}><th scope="row">${e(game.label)}</th><td>${e(number(item.before.mean_views))}</td><td>${e(number(item.after.mean_views))}</td><td class="change"><span>${e(percent(item.percent_change))}</span><i aria-hidden="true" style="width:${(Math.abs(item.percent_change)/widest*100).toFixed(1)}%"></i></td></tr>`;}).join('')}</tbody></table>`;
+}
+
 function renderComparison() {
   $('mode').value=state.mode;$('originals').checked=state.originals;
   const fieldset=$('game-select');fieldset.innerHTML='<legend>Select releases</legend>';
@@ -110,6 +128,13 @@ function renderEvidence() {
   const weeklyLaunchWins=bench.series.filter(game=>game.regimes.launch_days.methods.trailing_week.mae<game.regimes.launch_days.methods.yesterday.mae).map(game=>game.label);
   $('benchmark-copy').textContent=`Across ${bench.pooled.scored_days} fixed historical targets, yesterday’s count has lower full-window MAE in ${yesterdayWins} of ${bench.series.length} releases. ${weeklyLaunchWins.length?`The weekly mean does better in the three-day release window for ${weeklyLaunchWins.join('; ')}. `:''}Full regime results are in the findings download.`;
   $('benchmark-table').innerHTML=table(['Historical release','Yesterday MAE','Weekly mean MAE'],bench.series.map(game=>[game.label,number(game.overall.methods.yesterday.mae,1),number(game.overall.methods.trailing_week.mae,1)]),'Mean absolute error · pageviews per day · lower is better');
+  const later=bundle.analysis.later_launches?.series??[];
+  $('later-launches').hidden=!later.length;
+  $('later-launches-table').innerHTML=later.map(game=>table(['Window','Days','Yesterday MAE','Weekly mean MAE','Yesterday WAPE','Weekly WAPE'],
+    [['Full window',game.overall],['Before launch (−14 to −1)',game.regimes.pre_launch],['Launch days (0 to +2)',game.regimes.launch_days],['After launch (+3 to +30)',game.regimes.post_launch]].map(([label,result])=>{
+      const {yesterday,trailing_week}=result.methods,ratio=value=>value==null?'Unavailable':number(value*100,1)+'%';
+      return [label,result.scored_days,number(yesterday.mae),number(trailing_week.mae),ratio(yesterday.wape),ratio(trailing_week.wape)];
+    }),`${game.label} · ${game.overall.scored_days} of ${game.expected_days} fixed targets scored · lower is better`)).join('');
   $('health').innerHTML=table(['Source series','First day','Last day','Days','Missing','Coverage'],data.health.series.map(health=>[data.series.find(game=>game.id===health.series_id).label,health.first_observed,health.last_observed,number(health.observations),number(health.missing_days),`${health.coverage_fraction*100}%`]),'Complete requested coverage does not establish complete article-title history.');
   if(bundle.audit){$('title-audit').innerHTML=table(['Title','Canonical article','Page created','Incoming redirects','Audit flags'],bundle.audit.series.map(item=>[data.series.find(game=>game.id===item.series_id)?.label||item.series_id,item.canonical_article,item.created_at.slice(0,10),item.incoming_redirects.length,item.flags.join('; ')||'No flags in this bounded check']),bundle.audit.limitation);}
   if(bundle.publication){$('refresh-history').innerHTML=table(['Attempt (UTC)','Result','Data as of','Details'],bundle.publication.history.map(item=>[item.at,item.status,item.as_of,item.message||'Validated source + analysis + title audit']), 'Last 30 publication attempts. Validated means ready for publication; deployment status is recorded by GitHub Actions.');}
@@ -128,7 +153,7 @@ async function start() {
     for(const game of bundle.analysis.series.filter(game=>game.id!=='gta-vi')){const option=document.createElement('option');option.value=game.id;option.textContent=game.label;eventFilter.append(option);}
     if(!['all',...bundle.analysis.series.map(game=>game.id)].includes(state.events))state.events='gta-vi';
     investigator=createEventInvestigator({bundle,state,table,scaffold,drawLine,node,syncURL,toast});
-    renderOverview();renderComparison();renderEvents();renderEvidence();investigator.render();
+    renderOverview();renderLaunch();renderComparison();renderEvents();renderEvidence();investigator.render();
     for(const [id,key] of [['event-kind','kind'],['event-status','status'],['event-search','query']])$(id).addEventListener(id==='event-search'?'input':'change',event=>{state[key]=event.target.value.slice(0,200);syncURL();renderEvents();});
     $('range').addEventListener('change',event=>{state.range=event.target.value;syncURL();drawAttention();});
     $('metric').addEventListener('change',event=>{state.metric=event.target.value;syncURL();drawAttention();});

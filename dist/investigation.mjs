@@ -1,4 +1,4 @@
-import {COLORS,DAY,dateLabel,number,percent,escapeHtml as e,safeEvidence,stateQuery,eventInvestigation} from './model.mjs?v=7';
+import {COLORS,DAY,dateLabel,number,percent,escapeHtml as e,safeEvidence,stateQuery,eventInvestigation} from './model.mjs?v=8';
 
 export function createEventInvestigator({bundle,state,table,scaffold,drawLine,node,syncURL,toast}) {
   const $=id=>document.getElementById(id);

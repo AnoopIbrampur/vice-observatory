@@ -4,22 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101519">
-  <meta name="description" content="An independent GTA VI launch-attention observatory. Explore real Wikipedia pageviews, compare release windows, and inspect every source.">
-  <title>Vice Observatory — The wait, in numbers.</title>
+  <meta name="description" content="An independent study of attention around the GTA VI launch. Explore real Wikipedia pageviews, compare 20 releases, and inspect every source.">
+  <title>Vice Observatory — The launch, in numbers.</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css?v=7">
-  <script type="module" src="./app.mjs?v=7"></script>
+  <link rel="stylesheet" href="./style.css?v=8">
+  <script type="module" src="./app.mjs?v=8"></script>
 </head>
 <body>
 <a class="skip" href="#overview">Skip to dashboard</a>
 <header class="topbar">
   <a href="#" class="brand"><span class="brand-icon" aria-hidden="true">v<span>o</span></span><span>VICE<br><b>OBSERVATORY</b></span></a>
-  <nav aria-label="Main navigation"><a href="#overview">Overview</a><a href="#compare">Compare</a><a href="#timeline">Timeline</a><a href="#method">Method</a></nav>
+  <nav aria-label="Main navigation"><a href="#overview">Overview</a><a href="#launch">Launch</a><a href="#compare">Compare</a><a href="#timeline">Timeline</a><a href="#method">Method</a></nav>
   <a class="source-link" href="https://github.com/AnoopIbrampur/vice-observatory" target="_blank" rel="noopener">View source <span aria-hidden="true">↗</span></a>
 </header>
 <main>
   <section class="hero" aria-labelledby="headline">
-    <div><p class="eyebrow"><span class="tiny-cross" aria-hidden="true">+</span> AN INDEPENDENT GTA VI ATTENTION STUDY</p><h1 id="headline">The wait,<br><em>in numbers.</em></h1><p class="intro">A closer look at the attention around the next Grand Theft Auto. Real observations. Historical perspective. Every source in the open.</p><a class="text-link" href="#overview">Explore the signal <span aria-hidden="true">↓</span></a></div>
+    <div><p class="eyebrow"><span class="tiny-cross" aria-hidden="true">+</span> AN INDEPENDENT GTA VI ATTENTION STUDY</p><h1 id="headline">The launch,<br><em>in numbers.</em></h1><p class="intro">A closer look at the attention around Grand Theft Auto VI, before and after release. Real observations. Historical perspective. Every source in the open.</p><a class="text-link" href="#overview">Explore the signal <span aria-hidden="true">↓</span></a></div>
     <aside class="hero-aside"><div class="orbital" aria-hidden="true"><div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div><span class="orbital-word">VI</span><span class="orbit-dot"></span></div><p class="mono">A CULTURAL MOMENT,<br>OBSERVED ONE DAY AT A TIME.</p></aside>
   </section>
   <div id="loading" class="notice" role="status">Loading the verified data snapshot…</div>
@@ -41,6 +41,14 @@
       </div>
       <p class="footnote">The signal is article traffic, not unique people, players, sales, or sentiment. Earlier article titles and redirects are not combined. <a href="#method">Understand the limits ↗</a></p>
     </section>
+    <section id="launch" aria-labelledby="launch-title" hidden>
+      <div class="section-heading"><div><p class="eyebrow">THE LAUNCH / 19 NOV 2026</p><h2 id="launch-title">An enormous day. A typical week.</h2></div></div>
+      <p class="section-intro">GTA VI’s launch day towers over its own baseline. Measured week against week, the jump ranks near the middle of the original launches here.</p>
+      <div id="launch-metrics" class="metrics"></div>
+      <div class="panel"><h3>Launch week against the week before</h3><p id="launch-note" class="caption"></p>
+        <div id="launch-table" class="table-wrap launch-table" tabindex="0" role="region" aria-label="Launch-week change for each original launch"></div></div>
+      <p class="footnote">The change for each game follows the fixed protocol. Ranking the games was added after the results were known, so treat it as description, not a test. These are article views, not players or sales, and timing does not prove cause.</p>
+    </section>
     <section id="compare" aria-labelledby="compare-title">
       <div class="section-heading"><div><p class="eyebrow">02 / A LITTLE PERSPECTIVE</p><h2 id="compare-title">Every launch has a curve.</h2></div><span class="mono quiet">DAY 0 = RELEASE DATE</span></div>
       <p class="section-intro">Align the same stretch of time around each release. Compare raw traffic or the change relative to a fixed pre-launch baseline.</p>
@@ -55,7 +63,7 @@
       <p class="footnote">Index = 100 × daily views ÷ mean views on days −28 through −8. It is a retrospective comparison, not a forecasting feature. GTA V’s 2022 console release is a re-release; its article covers the entire game.</p>
     </section>
     <section id="timeline" aria-labelledby="timeline-title">
-      <div class="section-heading"><div><p class="eyebrow">03 / PUTTING DATES TO THE SIGNAL</p><h2 id="timeline-title">The moments behind the wait.</h2></div><div class="field"><label for="event-filter">Events</label><select id="event-filter"><option value="gta-vi">GTA VI</option><option value="all">All releases</option></select></div></div>
+      <div class="section-heading"><div><p class="eyebrow">03 / PUTTING DATES TO THE SIGNAL</p><h2 id="timeline-title">The moments around the launch.</h2></div><div class="field"><label for="event-filter">Events</label><select id="event-filter"><option value="gta-vi">GTA VI</option><option value="all">All releases</option></select></div></div>
       <p class="section-intro">Search sourced announcements, trailers and releases. Dates have sources; changes in attention don’t prove cause and effect.</p>
       <div class="toolbar"><div class="field"><label for="event-search">Search events</label><input id="event-search" type="search" placeholder="Trailer, pre-load, date…"></div><div class="field"><label for="event-kind">Event type</label><select id="event-kind"><option value="all">All types</option><option value="trailer">Trailers</option><option value="announcement">Announcements</option><option value="release">Original launches</option><option value="rerelease">Re-releases</option></select></div><div class="field"><label for="event-status">Verification status</label><select id="event-status"><option value="all">All statuses</option><option value="occurred">Occurred</option><option value="scheduled">Scheduled</option></select></div></div><p id="event-count" class="caption" role="status"></p>
       <ol id="events" class="events"></ol>
@@ -78,8 +86,9 @@
     <section id="method" aria-labelledby="method-title">
       <div class="section-heading"><div><p class="eyebrow">04 / SHOW YOUR WORK</p><h2 id="method-title">The evidence is part of the project.</h2></div></div>
       <div class="method-grid"><article><span class="method-number">01</span><h3>One honest signal.</h3><p>Daily pageviews from Wikimedia’s Analytics API, for exact English Wikipedia article titles. The “user” category excludes identified bots, but does not guarantee every request is human.</p><a href="https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/documentation/access-policy.html" target="_blank" rel="noopener">Source &amp; data license ↗</a></article><article><span class="method-number">02</span><h3>Past data stays in the past.</h3><p>Historical prediction tests use only observations before each target day. Release dates in the future remain unobserved. Missing observations and incomplete baselines stay unavailable.</p><a href="https://github.com/AnoopIbrampur/vice-observatory/blob/main/docs/ANALYSIS_PROTOCOL.md" target="_blank" rel="noopener">Read the fixed protocol ↗</a></article><article><span class="method-number">03</span><h3>Reproduce every number.</h3><p>Preserved source responses, checksummed receipts, and versioned analysis. No paid API or model inference. Downloads below use the exact same snapshot as these charts.</p><a href="https://github.com/AnoopIbrampur/vice-observatory" target="_blank" rel="noopener">Explore the repository ↗</a></article></div>
-      <div class="panel benchmark"><div><p class="eyebrow">A BASELINE WORTH KEEPING</p><h3>Does smoothing help predict tomorrow?</h3><p id="benchmark-copy"></p><p class="caption">A retrospective test on a purposive cohort of 19 historical releases; not evidence of performance on GTA VI. WAPE is an error ratio, not accuracy.</p></div><div id="benchmark-table" class="table-wrap" tabindex="0" role="region" aria-label="Historical prediction benchmark"></div></div>
-      <div id="benchmark-groups" class="table-wrap" tabindex="0" role="region" aria-label="Benchmark release-type groups"></div><details class="health-details"><summary>Data coverage, freshness &amp; snapshot identity</summary><div id="health" class="table-wrap" tabindex="0" role="region" aria-label="Source data health"></div><p id="identity" class="caption identity"></p><p class="caption">Daily refreshes are scheduled for 12:23 UTC. Failed acquisition retains the last good data. Scheduled jobs may be delayed; inspect observation dates and the publication history below.</p></details>
+      <div class="panel benchmark"><div><p class="eyebrow">A BASELINE WORTH KEEPING</p><h3>Does smoothing help predict tomorrow?</h3><p id="benchmark-copy"></p><p class="caption">A retrospective test on a purposive cohort of 19 historical releases. GTA VI is scored separately below and never pooled with them. WAPE is an error ratio, not accuracy.</p></div><div id="benchmark-table" class="table-wrap" tabindex="0" role="region" aria-label="Historical prediction benchmark"></div></div>
+      <div id="benchmark-groups" class="table-wrap" tabindex="0" role="region" aria-label="Benchmark release-type groups"></div>
+      <div id="later-launches" class="panel" hidden><p class="eyebrow">SCORED SEPARATELY</p><h3>The same test on GTA VI</h3><p class="caption">Same two methods and fixed dates. It was scored after the daily counts were known, so it is not a forecast made in advance.</p><div id="later-launches-table" class="table-wrap" tabindex="0" role="region" aria-label="GTA VI prediction scores"></div></div><details class="health-details"><summary>Data coverage, freshness &amp; snapshot identity</summary><div id="health" class="table-wrap" tabindex="0" role="region" aria-label="Source data health"></div><p id="identity" class="caption identity"></p><p class="caption">Daily refreshes are scheduled for 12:23 UTC. Failed acquisition retains the last good data. Scheduled jobs may be delayed; inspect observation dates and the publication history below.</p></details>
       <details><summary>Article identity and title coverage audit</summary><div id="title-audit" class="table-wrap" tabindex="0" role="region" aria-label="Article identity audit"></div><p class="caption">Page creation and current redirects do not establish the historical canonical title on every date. Alias views are not merged. <a href="https://github.com/AnoopIbrampur/vice-observatory/tree/main/data/title-audit">Inspect preserved audit evidence ↗</a></p></details>
       <details><summary>Daily publication history</summary><div id="refresh-history" class="table-wrap" tabindex="0" role="region" aria-label="Publication history"></div><p class="caption"><a href="https://github.com/AnoopIbrampur/vice-observatory/actions/workflows/publish.yml">See acquisition and deployment runs ↗</a></p></details>
       <div class="downloads"><div><h3>Take the data with you.</h3><p>Raw observations, aligned comparisons, and every historical prediction. <a href="./case-study.html">Read the project case study ↗</a></p></div><div id="downloads" class="download-links"></div></div>

@@ -121,6 +121,21 @@ export function eventInvestigation(analysis, eventId) {
   return {event,series,points,nearby};
 }
 
+// Presents fixed protocol results for one verified launch. The windows, baseline and
+// percentages come from the analysis; only the ordering is added here.
+export function launchContext(analysis, seriesId) {
+  const series=analysis.series.find(item=>item.id===seriesId);
+  const measured=analysis.events.filter(item=>item.kind==='release'&&item.analysis_status==='available')
+    .sort((a,b)=>b.percent_change-a.percent_change||a.id.localeCompare(b.id));
+  const index=measured.findIndex(item=>item.series_id===seriesId);
+  if(!series||series.release_status!=='released'||index<0)return null;
+  const event=measured[index],observed=series.comparison.points.filter(point=>point.state==='observed');
+  const day=observed.find(point=>point.relative_day===0),latest=observed.at(-1);
+  const before=observed.filter(point=>point.date>=event.before.start&&point.date<=event.before.end);
+  const busiest=before.reduce((best,point)=>!best||point.views>best.views?point:best,null);
+  return {series,event,measured,rank:index+1,day,latest,busiest,isPeak:series.summary.peak.dates.includes(event.date)};
+}
+
 export async function loadPublished(fetcher=fetch, remote='') {
   async function load(base) {
     const options={cache:'no-store',signal:AbortSignal.timeout(15000)};
