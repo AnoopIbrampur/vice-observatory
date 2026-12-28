@@ -131,19 +131,44 @@ test('event context contains exactly 29 consecutive calendar dates around day ze
   assert.equal(view.points[0].relative_day,-14);assert.equal(view.points.at(-1).relative_day,14);
   assert.equal(view.series.id,'gta-vi');
 });
-test('incomplete event retains its backend exclusion and future calendar nulls',async()=>{
-  const {analysis}=await loadBundle(localFetch);
-  const view=eventInvestigation(analysis,'gta-vi-preload');
+// Fixed synthetic dates. Live events complete and scheduled releases occur as time
+// passes, so tests about those states must never read the daily snapshot.
+function datedFixture() {
+  const window=(start,end,observed,mean)=>({start,end,expected_days:7,observed_days:observed,complete:observed===7,mean_views:mean});
+  const daily=Array.from({length:20},(_,index)=>({date:`2024-01-${String(index+1).padStart(2,'0')}`,views:100+index,trailing_7_day_mean:index<6?null:97+index}));
+  return {as_of:'2024-01-21',
+    events:[
+      {id:'game-preload',series_id:'game',date:'2024-01-16',kind:'announcement',status:'occurred',analysis_status:'incomplete',percent_change:null,
+        before:window('2024-01-09','2024-01-15',7,111),after:window('2024-01-16','2024-01-22',5,null)},
+      {id:'game-release',series_id:'game',date:'2024-01-25',kind:'release',status:'scheduled',analysis_status:'scheduled',percent_change:null,
+        before:window('2024-01-18','2024-01-24',3,null),after:window('2024-01-25','2024-01-31',0,null)}],
+    series:[{id:'game',summary:{observed_start:'2024-01-01',observed_end:'2024-01-20'},daily}]};
+}
+test('incomplete event retains its backend exclusion and future calendar nulls',()=>{
+  const analysis=datedFixture(),view=eventInvestigation(analysis,'game-preload');
   assert.equal(view.event.analysis_status,'incomplete');assert.equal(view.event.percent_change,null);
-  const today=view.points.find(p=>p.date===analysis.as_of);
-  assert.equal(today.state,'future');assert.equal(today.views,null);
+  const today=view.points.find(p=>p.date===analysis.as_of),yesterday=view.points.find(p=>p.date==='2024-01-20');
+  assert.equal(today.state,'future');assert.equal(today.views,null);assert.equal(today.trailing_7_day_mean,null);
+  assert.equal(yesterday.state,'observed');assert.equal(yesterday.views,119);
 });
-test('scheduled investigation stays scheduled and reports adjacent catalogued events',async()=>{
-  const {analysis}=await loadBundle(localFetch);
-  const view=eventInvestigation(analysis,'gta-vi-scheduled-release');
+test('scheduled investigation stays scheduled and reports adjacent catalogued events',()=>{
+  const view=eventInvestigation(datedFixture(),'game-release');
   assert.equal(view.event.analysis_status,'scheduled');assert.equal(view.event.percent_change,null);
-  assert.ok(view.nearby.some(item=>item.id==='gta-vi-preload'));
-  assert.ok(!view.nearby.some(item=>item.id===view.event.id));
+  assert.deepEqual(view.nearby.map(item=>item.id),['game-preload']);
+});
+test('every committed event follows its own evidence and window coverage on any snapshot date',async()=>{
+  const {analysis}=await loadBundle(localFetch);
+  for(const event of analysis.events){
+    const complete=event.before.complete&&event.after.complete;
+    if(event.status==='scheduled')assert.equal(event.analysis_status,'scheduled',event.id);
+    else if(!complete)assert.equal(event.analysis_status,'incomplete',event.id);
+    else assert.ok(['available','zero_baseline'].includes(event.analysis_status),event.id);
+    assert.equal(event.percent_change===null,event.analysis_status!=='available',event.id);
+    for(const point of eventInvestigation(analysis,event.id).points){
+      assert.equal(point.state==='future',point.date>=analysis.as_of,event.id);
+      if(point.state!=='observed')assert.equal(point.views,null,event.id);
+    }
+  }
 });
 test('missing and zero observations remain distinguishable inside an event window',()=>{
   const event={id:'event',date:'2024-01-10',series_id:'game'};
