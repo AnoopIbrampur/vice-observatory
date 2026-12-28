@@ -2,7 +2,7 @@
 
 An independent GTA VI launch-attention observatory, built from public Wikimedia pageviews and source-linked publisher announcements. No paid APIs or API keys.
 
-**Status:** Expansion release. **20 series**, **4,545 actual daily observations**, **855 retrospectively scored predictions**, **95 passing tests**, verified CI, and a public live demo.
+**Status:** Launch release. The 28 December 2026 snapshot holds **20 series** and **4,592 daily observations**. **855 historical predictions** are scored retrospectively, plus **45 for GTA VI**, kept separate. **107 tests**, CI on two Python versions, and a public live demo.
 
 **[Daily GitHub Pages mirror](https://anoopibrampur.github.io/vice-observatory/)** · **[Live dashboard](https://vice-observatory-anoop.poeticskink11.chatgpt.site)** (public, no login required) · **[Case study](docs/CASE_STUDY.md)** · **[Architecture](docs/ARCHITECTURE.md)** · **[Portfolio copy](docs/PORTFOLIO_COPY.md)**
 
@@ -10,7 +10,7 @@ The source repository and hosted demo are public. Anonymous requests verified bo
 
 [![Verify project](https://github.com/AnoopIbrampur/vice-observatory/actions/workflows/ci.yml/badge.svg)](https://github.com/AnoopIbrampur/vice-observatory/actions/workflows/ci.yml)
 
-![Verified desktop dashboard](docs/screenshots/expansion-live-desktop.jpg)
+![GTA VI launch section of the dashboard](docs/screenshots/launch-desktop.jpg)
 
 ## Open the dashboard locally
 
@@ -30,7 +30,7 @@ GitHub CI actually passes on Python 3.11 and 3.13 with Node 22. It checks unit t
 
 How does attention change around GTA VI announcements and launch, and how does its launch window compare with other major releases?
 
-The measured signal is daily **English Wikipedia article pageviews**, not sales, unique people, sentiment, or active players. Event annotations describe timing; they do not establish causation. Future GTA VI launch outcomes remain unobserved.
+The measured signal is daily **English Wikipedia article pageviews**, not sales, unique people, sentiment, or active players. Event annotations describe timing; they do not establish causation. GTA VI launched on 19 November 2026, verified from the [publisher announcement](https://ir.take2games.com/node/32696/pdf).
 
 ## What is included
 
@@ -43,11 +43,14 @@ See the [full project plan](PROJECT_PLAN.md), [source audit](docs/SOURCE_AUDIT.m
 
 ## Findings so far
 
-- In the saved snapshot, GTA VI's article received **250,621 views during November 4–10, 2026**, versus 149,783 during the preceding seven days: **+67.3%**. This is article attention, not sales or unique people.
+- **Launch day was enormous.** GTA VI's article drew **750,227 views** on 19 November 2026, **27.8 times** its fixed pre-launch baseline of 26,989 a day.
+- **The launch week was typical.** Mean daily views rose **140.9%** on the week before, **8th of 19** original launches here (range 72.6% to 231.4%). 18 November alone drew 519,632 views, which lifts the "before" average. That window was fixed in advance and has not been moved. The ranking was added after the results were known.
 - A yesterday-only predictor has lower full-window MAE than a trailing-week mean in all 19 historical evaluation windows. The weekly mean does better in the three-day GTA V re-release regime; the [full findings report](docs/FINDINGS.md) includes that exception and all per-game scores.
-- GTA VI's fixed normalization baseline has **20/21 observed dates** at this cutoff. Its indexed curve is unavailable until the baseline completes; launch-day and post-launch observations remain null.
+- On GTA VI itself, yesterday's count also wins: WAPE **28.7%** versus **62.8%** over 45 of 45 fixed targets, and in all three regimes. This was scored after the counts were known and never enters the historical figures.
 
-The original rules and expanded cohort were fixed before their respective benchmark computations in the [analysis protocol](docs/ANALYSIS_PROTOCOL.md). See [Phase 2 verification](docs/PHASE_2.md). These historical scores are retrospective; no predictive claim about GTA VI launch outcomes is made.
+The original rules and expanded cohort were fixed before their respective benchmark computations in the [analysis protocol](docs/ANALYSIS_PROTOCOL.md). See [Phase 2 verification](docs/PHASE_2.md). A [dated amendment](docs/ANALYSIS_PROTOCOL.md#amendment--2026-12-28--gta-vi-launch-window) covers the GTA VI scores. All scores are retrospective; none is a forecast made in advance.
+
+**Data gap:** daily publication failed from 17 November to 28 December 2026. Launch-period counts were retrieved from Wikimedia on 28 December, not collected day by day. See [what broke and what changed](docs/OPERATIONS.md#publication-outage-17-november-to-28-december-2026).
 
 ## Run and reproduce
 
@@ -85,7 +88,7 @@ python3 -m scripts.pipeline replay --output /tmp/vice-observatory-replay
 python3 -m scripts.pipeline refresh --as-of 2026-11-11
 ```
 
-Without `--as-of`, refresh uses the current UTC date and requests only earlier days. A recent day may not yet be published by Wikimedia; incomplete source responses fail rather than filling gaps with zero. See [operations](docs/OPERATIONS.md) for failure recovery and refresh behavior.
+Without `--as-of`, refresh uses the current UTC date and requests only earlier days. A recent day may not yet be published by Wikimedia; incomplete source responses are never filled with zero. The daily publication falls back to the last complete day, up to three days earlier; a longer or interior gap fails. See [operations](docs/OPERATIONS.md) for failure recovery and refresh behavior.
 
 ## Inspect the data
 
@@ -102,7 +105,7 @@ Without `--as-of`, refresh uses the current UTC date and requests only earlier d
 
 Initial snapshot: GTA VI from November 1, 2023 through November 10, 2026 (1,106 days), and 181-day historical windows for GTA V's 2022 console re-release, Red Dead Redemption 2, and Cyberpunk 2077. No GTA VI launch-day or post-launch observation is fabricated.
 
-No scheduled refresh or automatic hosted-site deployment is enabled. The manual refresh workflow produces a candidate for review. Publishing a refreshed hosted application remains a separate verified deployment step.
+The daily workflow refreshes the data and deploys GitHub Pages. The separate Sites demo reads that published data, but changes to its interface still need their own deployment.
 
 ## Sources and credit
 

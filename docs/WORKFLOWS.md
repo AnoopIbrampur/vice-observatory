@@ -10,6 +10,8 @@ An isolated candidate collects source data and the bounded MediaWiki title audit
 
 Manual current refresh: `python3 -m scripts.publication refresh`. Rebuild without acquisition: analysis build → publication record → check_release. Changing the audit or either pointer requires regenerating the publication checkpoint. Automated tests and `python -m scripts.verify_publication <public-base-url>` verify published download hashes. Use Actions run status to distinguish validated attempts from successful deployments.
 
+If Wikimedia has not yet published the newest day, the daily path uses the last complete day, at most three days back. The manual candidate workflow below stays strict and fails instead.
+
 All 20 pageview histories are currently refetched daily, including fixed historical windows, to retain fresh acquisition evidence. This increases immutable archive size over time; monitor repository growth before long-term use. Events are manually verified source entries and are not inferred to have occurred merely because a scheduled date passed. No automatic news ingestion or prospective ML claim is made.
 
 The sections below preserve the initial release workflow where relevant.

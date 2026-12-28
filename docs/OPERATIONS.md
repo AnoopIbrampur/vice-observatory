@@ -89,3 +89,19 @@ The fixed normalization baseline can be incomplete even when source coverage is 
 Refreshing local data changes files only. Pushing them updates the public source repository and runs CI; deployment is still a separate explicit operation. The [manual refresh workflow](WORKFLOWS.md) has been tested on GitHub and emits an isolated validated candidate artifact. No cron job or scheduled refresh is active. Phase 5's owner-only deployment is recorded in [DEPLOYMENT.md](DEPLOYMENT.md).
 
 Keep public GitHub phase commits/tags separate from private Site publication. The existing `.openai/hosting.json` is local deployment identity, not a secret and not part of this public source checkpoint.
+
+## Publication outage, 17 November to 28 December 2026
+
+**Effect:** the public site stayed on data through 15 November and missed the GTA VI launch. No wrong numbers were published.
+
+**Main cause:** a dashboard test read the live snapshot and expected the 10 November pre-load event to have an incomplete after-window. That window completed once 16 November was observed, so from the 17 November run onward each successful refresh failed verification and was not published. The failure was reproduced locally with an unmodified checkout and an analysis date of 28 December.
+
+**Second cause:** GitHub started some runs just after midnight UTC, before Wikimedia had published the previous day. On 24 November and 1, 8 and 10 December the collector rejected the missing day. The 24 November run also hit a one-off GitHub Pages artifact error.
+
+**What changed**
+
+- Tests for incomplete, scheduled and future states use fixed synthetic dates. A separate test checks that every committed event follows its own evidence and coverage on any date.
+- When only the newest days are missing from a rolling series, publication retries at the last complete day, at most three days back. It never moves behind the published snapshot. Interior gaps, empty responses and longer delays still fail.
+- If there is nothing newer to publish, the attempt is recorded as validated with that explanation.
+
+**Recovery:** all histories were retrieved again on 28 December. The 19 historical series were identical, and `predictions.csv` kept the same checksum. Wikimedia had revised 48 GTA VI days, 10 September through 27 October, by an average of +2.1% (range -0.2% to +4.7%). The GTA VI baseline mean moved from 26,908.5 to 26,988.6. Earlier snapshots keep the earlier counts.

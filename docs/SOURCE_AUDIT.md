@@ -25,7 +25,7 @@ Total: 1,649 returned daily observations across four series.
 
 - The API response project is `en.wikipedia`, whereas the request uses `en.wikipedia.org`. This is an explicit permitted normalization.
 - Each request targets one exact article title. We have not audited all historical aliases or combined redirect traffic. In particular, GTA VI's low early values must not be interpreted as total awareness before the article used this title. Expose this limitation and avoid first-trailer pre/post claims requiring a comparable pre-title baseline.
-- Historical comparison windows are 90 days before through 90 days after launch, inclusive. GTA VI has only past observations; November 19, 2026 remains scheduled, not observed.
+- Historical comparison windows are 90 days before through 90 days after launch, inclusive. At the November audit GTA VI had only pre-launch observations. Its launch was verified on 2026-12-28 from the [Take-Two release dated November 19, 2026](https://ir.take2games.com/node/32696/pdf).
 - Pageviews describe traffic to the whole article, not specific platforms. GTA V 2022 cannot be presented as an original-launch or platform-specific audience estimate.
 - API publication can lag the current day. Fetch age and last observed date are separate; if requested recent days are unavailable, report incomplete coverage and preserve the last successful publication. Historical data may be revised.
 

@@ -65,3 +65,13 @@ Keyboard inspection and expandable tables provide an alternative to chart clicks
 The repository and [live dashboard](https://vice-observatory-anoop.poeticskink11.chatgpt.site) are public, and the static build is portable. The initial owner-only review deployment was opened to the public at the owner's explicit request. A manual refresh artifact is not a push or deployment, and no scheduled update is active.
 
 Three selected historical windows do not establish generalization across game launches. Calendar-aligned event changes do not establish causation. No trained ML model, GTA VI launch forecast, or proprietary telemetry is claimed. Useful next steps are title-history reconciliation, more comparison releases under fixed rules, and a verified publication path for refreshes.
+
+## Update, 28 December 2026: the launch
+
+The sections above describe the November release and are kept as written.
+
+GTA VI launched on 19 November 2026, verified from the [publisher announcement](https://ir.take2games.com/node/32696/pdf). Its article drew 750,227 views that day, 27.8 times its fixed baseline. Mean daily views in launch week rose 140.9% on the week before, 8th of 19 original launches. The jump looks smaller than the spike because 18 November, inside the fixed "before" window, already drew 519,632 views.
+
+Yesterday's count beat the trailing-week mean on GTA VI too (WAPE 28.7% versus 62.8%). That was scored after the counts were known, under a [dated protocol amendment](ANALYSIS_PROTOCOL.md), and stays out of the 19-release benchmark.
+
+Daily publication was broken from 17 November to 28 December, so launch counts were recovered later rather than collected live. The cause and the fix are in [operations](OPERATIONS.md#publication-outage-17-november-to-28-december-2026).
