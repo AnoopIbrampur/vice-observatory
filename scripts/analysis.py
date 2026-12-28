@@ -21,6 +21,7 @@ from scripts import pipeline as p
 METHODS = ("yesterday", "trailing_week")
 ALIGN_START, ALIGN_END = -90, 90
 BASELINE_START, BASELINE_END = -28, -8
+COHORT_FIXED_ON = date(2026, 11, 11)
 EVAL_START, EVAL_END = -14, 30
 SCHEMA_VERSION = 1
 
@@ -152,26 +153,55 @@ def score(rows: list[dict]) -> dict:
     return {"scored_days": len(rows), "actual_views_total": actual_total, "methods": metrics}
 
 
+def evaluate(series: dict, values: dict[date, int], as_of: date) -> tuple[dict, list[dict]]:
+    rows, excluded = predictions(series, values, as_of)
+    if not rows:
+        winner = None
+    else:
+        scored = score(rows)["methods"]
+        left, right = scored["yesterday"]["mae"], scored["trailing_week"]["mae"]
+        winner = "tie" if left == right else "yesterday" if left < right else "trailing_week"
+    return {
+        "series_id": series["id"], "label": series["label"], "release_kind": series["release_kind"],
+        "evaluation_start": (p.parse_day(series["release_date"]) + timedelta(days=EVAL_START)).isoformat(),
+        "evaluation_end": (p.parse_day(series["release_date"]) + timedelta(days=EVAL_END)).isoformat(),
+        "expected_days": EVAL_END - EVAL_START + 1, "excluded_days": len(excluded), "exclusions": excluded,
+        "overall": score(rows), "lowest_mae_method": winner,
+        "regimes": {name: score([row for row in rows if row["regime"] == name]) for name in ("pre_launch", "launch_days", "post_launch")},
+    }, rows
+
+
+def exclusion_reason(series: dict) -> str | None:
+    """Why a series is outside the closed historical cohort, or None if it belongs."""
+    if series["release_status"] != "released":
+        return "release_not_verified_as_occurred"
+    if p.parse_day(series["release_date"]) >= COHORT_FIXED_ON:
+        return "released_after_cohort_was_fixed"
+    return None
+
+
+def later_launches(series_list: list[dict], value_maps: dict[str, dict], as_of: date) -> dict:
+    """Score releases verified after the cohort closed, never pooling them with it."""
+    launches = []
+    for series in series_list:
+        if exclusion_reason(series) == "released_after_cohort_was_fixed":
+            report, rows = evaluate(series, value_maps[series["id"]], as_of)
+            launches.append({**report, "predictions": rows})
+    return {
+        "cohort_fixed_on": COHORT_FIXED_ON.isoformat(), "series": launches,
+        "limitations": ["Scored after the outcomes were known; not a prospective test.",
+                        "Excluded from every pooled, macro-average and release-group benchmark figure.",
+                        "One launch supports no claim about future launches."],
+    }
+
+
 def benchmark(series_list: list[dict], value_maps: dict[str, dict], as_of: date) -> tuple[dict, list[dict]]:
     reports, all_rows = [], []
     for series in series_list:
-        if series["release_status"] != "released":
+        if exclusion_reason(series):
             continue
-        rows, excluded = predictions(series, value_maps[series["id"]], as_of)
-        if not rows:
-            winner = None
-        else:
-            scored = score(rows)["methods"]
-            left, right = scored["yesterday"]["mae"], scored["trailing_week"]["mae"]
-            winner = "tie" if left == right else "yesterday" if left < right else "trailing_week"
-        reports.append({
-            "series_id": series["id"], "label": series["label"], "release_kind": series["release_kind"],
-            "evaluation_start": (p.parse_day(series["release_date"]) + timedelta(days=EVAL_START)).isoformat(),
-            "evaluation_end": (p.parse_day(series["release_date"]) + timedelta(days=EVAL_END)).isoformat(),
-            "expected_days": EVAL_END - EVAL_START + 1, "excluded_days": len(excluded), "exclusions": excluded,
-            "overall": score(rows), "lowest_mae_method": winner,
-            "regimes": {name: score([row for row in rows if row["regime"] == name]) for name in ("pre_launch", "launch_days", "post_launch")},
-        })
+        report, rows = evaluate(series, value_maps[series["id"]], as_of)
+        reports.append(report)
         all_rows.extend(rows)
     macro = {}
     for method in METHODS:
@@ -183,7 +213,7 @@ def benchmark(series_list: list[dict], value_maps: dict[str, dict], as_of: date)
         "release_groups": {kind: score([row for row in all_rows if row["release_kind"] == kind]) for kind in ("original_launch", "console_rerelease")},
         "evaluation_relative_days": [EVAL_START, EVAL_END], "series": reports,
         "pooled": score(all_rows), "macro_average": macro,
-        "excluded_series": [{"series_id": series["id"], "reason": "release_not_verified_as_occurred"} for series in series_list if series["release_status"] != "released"],
+        "excluded_series": [{"series_id": series["id"], "reason": exclusion_reason(series)} for series in series_list if exclusion_reason(series)],
         "limitations": ["Fixed retrospective benchmark, not prospective evidence.",
                         "This purposive cohort does not establish generalization to unseen launches.",
                         "Pooled MAE is dominated by series with larger pageview counts.",
@@ -214,7 +244,7 @@ def analyze(dataset: dict, manifest: dict) -> tuple[dict, list[dict]]:
         "schema_version": SCHEMA_VERSION, "as_of": dataset["as_of"], "timezone": "UTC",
         "source_snapshot_id": dataset["manifest_sha256"], "analysis_manifest": manifest,
         "series": result, "events": [event_result(event, maps[event["series_id"]]) for event in dataset["events"]],
-        "benchmark": bench,
+        "benchmark": bench, "later_launches": later_launches(dataset["series"], maps, as_of),
         "interpretation": {"signal": "English Wikipedia exact-title article pageviews; not unique people, sales, sentiment, or players.",
                            "normalization": "Retrospective descriptive index; not a point-in-time forecast feature.",
                            "causality": "Event-window changes do not establish causal effects."},
@@ -258,7 +288,7 @@ def findings(result: dict) -> bytes:
         lines.append(f"| {item['label']} | {item['release_date']} ({item['release_status']}) | {item['release_kind']} | {base['observed_days']}/{base['expected_days']} | {display(base['mean_views'])} | {base['status']} |")
     if vi:
         future_count = sum(point["state"] == "future" for point in vi["comparison"]["points"])
-        lines.extend(["", f"GTA VI has {future_count} unobserved future dates in the fixed -90 to +90 comparison range. They contain nulls, not extrapolated values. Its scheduled release is not marked as having occurred."])
+        lines.extend(["", f"GTA VI has {future_count} unobserved future dates in the fixed -90 to +90 comparison range. They contain nulls, not extrapolated values." + (" Its scheduled release is not marked as having occurred." if vi["release_status"] == "scheduled" else "")])
     lines.extend(["", "## Event-window associations", "",
                   "Compare seven days before an event against event day through day +6. Scheduled events are not assigned a measured effect. These are associations; no causal inference is supported.", "",
                   "| Event | Date | Status | Before coverage | After coverage | Mean change |",
@@ -268,7 +298,7 @@ def findings(result: dict) -> bytes:
         change = event["percent_change"]
         lines.append(f"| [{event['label']}]({event['source_url']}) | {event['date']} | {event['analysis_status']} | {before['observed_days']}/7 | {after['observed_days']}/7 | {display(change)}{'%' if change is not None else ''} |")
     lines.extend(["", "## Historical forecasting benchmark", "",
-                  "Fixed targets: days -14 through +30 around each historical release. Earlier dates supply context. Yesterday uses t-1; trailing-week uses t-7 through t-1. Both methods are scored on the same dates. Nothing is fitted or tuned. GTA VI is excluded because its launch window has not been observed.", "",
+                  f"Fixed targets: days -14 through +30 around each historical release. Earlier dates supply context. Yesterday uses t-1; trailing-week uses t-7 through t-1. Both methods are scored on the same dates. Nothing is fitted or tuned. The cohort is the {len(result['benchmark']['series'])} series released before it was fixed on {COHORT_FIXED_ON}; later launches are scored separately and never pooled with it.", "",
                   "| Series | Targets | Yesterday MAE | Trailing-week MAE | Yesterday WAPE | Trailing-week WAPE | Lower MAE |",
                   "| --- | ---: | ---: | ---: | ---: | ---: | --- |"])
     for item in result["benchmark"]["series"]:
@@ -286,8 +316,17 @@ def findings(result: dict) -> bytes:
     for item in result["benchmark"]["series"]:
         for name, scored in item["regimes"].items():
             lines.append(f"| {item['label']} | {name} | {scored['scored_days']} | {display(scored['methods']['yesterday']['mae'])} | {display(scored['methods']['trailing_week']['mae'])} |")
+    for item in result["later_launches"]["series"]:
+        lines.extend(["", f"## {item['label']} launch window, scored separately", "",
+                      f"Same methods and fixed targets ({item['evaluation_start']} through {item['evaluation_end']}): {item['overall']['scored_days']}/{item['expected_days']} dates scored. The scoring decision came after the daily counts had been seen, so this is retrospective, not a prospective test. It is not included in any historical figure above.", "",
+                      "| Window | Days | Yesterday MAE | Trailing-week MAE | Yesterday WAPE | Trailing-week WAPE |",
+                      "| --- | ---: | ---: | ---: | ---: | ---: |"])
+        for name, scored in {"full window": item["overall"], **item["regimes"]}.items():
+            left, right = scored["methods"]["yesterday"], scored["methods"]["trailing_week"]
+            as_pct = lambda value: display(100 * value) + "%" if value is not None else "Unavailable"
+            lines.append(f"| {name} | {scored['scored_days']} | {display(left['mae'])} | {display(right['mae'])} | {as_pct(left['wape'])} | {as_pct(right['wape'])} |")
     lines.extend(["", "## Interpretation and limits", "",
-                  "- The score tables describe these three selected historical windows. They do not establish generalization or significance across unseen launches.",
+                  f"- The benchmark tables describe {len(result['benchmark']['series'])} selected historical windows. They do not establish generalization or significance across unseen launches.",
                   "- Launch-day spikes are a different regime from ordinary traffic; see the separate launch-days scores rather than relying on an average alone.",
                   "- A smoother descriptive chart is not automatically a better next-day prediction. Report whichever method actually has lower error in each fixed window.",
                   "- GTA V 2022 is a console re-release and the underlying article covers the whole game. Platform-specific interest cannot be isolated.",

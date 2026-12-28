@@ -179,6 +179,42 @@ class ForecastTests(unittest.TestCase):
         self.assertEqual(report["excluded_series"][0]["series_id"], "future")
         self.assertEqual(report["pooled"]["scored_days"], 45)
 
+    def test_later_launch_is_scored_alone_and_cannot_move_the_closed_cohort(self):
+        series, values = sample_series()
+        launch = date(2026, 11, 19)
+        later = {**series, "id": "later", "release_date": launch.isoformat()}
+        later_values = {launch + timedelta(days=i): 10 if i < 0 else 1000 for i in range(-90, 40)}
+        maps, as_of = {"sample": values, "later": later_values}, launch + timedelta(days=40)
+        alone, alone_rows = a.benchmark([series], maps, as_of)
+        together, rows = a.benchmark([series, later], maps, as_of)
+        for key in ("series", "pooled", "macro_average", "release_groups"):
+            self.assertEqual(together[key], alone[key])
+        self.assertEqual(rows, alone_rows)
+        self.assertEqual(together["excluded_series"], [{"series_id": "later", "reason": "released_after_cohort_was_fixed"}])
+        separate = a.later_launches([series, later], maps, as_of)["series"]
+        self.assertEqual([item["series_id"] for item in separate], ["later"])
+        self.assertEqual((separate[0]["overall"]["scored_days"], len(separate[0]["predictions"])), (45, 45))
+        # Only day 0 is missed by "yesterday": |1000 - 10| over 45 targets.
+        self.assertEqual(separate[0]["overall"]["methods"]["yesterday"]["mae"], 22)
+        self.assertEqual(separate[0]["regimes"]["launch_days"]["methods"]["yesterday"]["mae"], 330)
+
+    def test_cohort_boundary_and_unverified_release_are_never_scored_as_launches(self):
+        series, values = sample_series()
+        for release, status, reason in [("2026-11-10", "released", None), ("2026-11-11", "released", "released_after_cohort_was_fixed"),
+                                        ("2026-11-19", "scheduled", "release_not_verified_as_occurred")]:
+            item = {**series, "release_date": release, "release_status": status}
+            self.assertEqual(a.exclusion_reason(item), reason)
+        self.assertEqual(a.later_launches([{**series, "release_status": "scheduled"}], {"sample": values}, RELEASE)["series"], [])
+
+    def test_unfinished_later_launch_reports_its_missing_targets(self):
+        series, _ = sample_series()
+        launch = date(2026, 11, 19)
+        later = {**series, "id": "later", "release_date": launch.isoformat()}
+        partial = {launch + timedelta(days=i): 10 for i in range(-90, 3)}
+        report = a.later_launches([later], {"later": partial}, launch + timedelta(days=3))["series"][0]
+        self.assertEqual((report["overall"]["scored_days"], report["excluded_days"]), (17, 28))
+        self.assertEqual({item["reason"] for item in report["exclusions"]}, {"future"})
+
     def test_zero_actual_totals_and_empty_scores_are_explicit(self):
         series, values = sample_series()
         values = {day: 0 for day in values}
