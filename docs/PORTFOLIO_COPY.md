@@ -1,8 +1,8 @@
 # Portfolio and interview copy
 
-Current expansion: 20 series, 4,545 daily observations at the November 11 checkpoint, 855 fixed retrospective targets, 26 sourced events, 88 tests, title-audit evidence and daily GitHub Actions/Pages publication with explicit last-good retention. No paid API keys. See [expansion protocol](EXPANSION.md) and [operations](OPERATIONS.md). Earlier measurements below describe the initial release.
+Current release (28 December 2026 snapshot): 20 series, 4,592 daily observations, 855 fixed historical targets plus 45 for GTA VI scored separately, 26 sourced events, 107 tests, title-audit evidence and daily GitHub Actions/Pages publication with explicit last-good retention. No paid API keys. See [expansion protocol](EXPANSION.md) and [operations](OPERATIONS.md).
 
-The live demo is now public and recruiter-accessible at https://vice-observatory-anoop.poeticskink11.chatgpt.site. The repository and case study are also public. No scheduled updates are active.
+The live demo is now public and recruiter-accessible at https://vice-observatory-anoop.poeticskink11.chatgpt.site. The repository and case study are also public. Data updates are scheduled daily through GitHub Actions.
 
 ## Portfolio card
 
@@ -10,7 +10,9 @@ The live demo is now public and recruiter-accessible at https://vice-observatory
 
 A source-linked dashboard exploring how attention changes around major game launches. Preserves real Wikimedia observations, aligns historical release windows, and evaluates next-day baselines without future-data leakage. Ships with reproducible exports, browser integrity checks, and two-version CI.
 
-**Evidence:** 1,649 observations in the initial snapshot · 135 retrospective benchmark targets · 79 passing tests.
+**Evidence:** 4,592 daily observations · 855 historical benchmark targets · 107 passing tests.
+
+**Result:** GTA VI drew 750,227 article views on launch day, 27.8 times its baseline. Its launch-week rise of 140.9% ranks 8th of 19 original launches.
 
 **Stack:** Python · JavaScript · SVG · GitHub Actions.
 
@@ -20,10 +22,10 @@ For a shorter stack label, use “Python · JavaScript · GitHub Actions.” Do 
 
 ## Résumé bullets
 
-- Built a GTA VI launch-attention dashboard over 1,649 public Wikimedia observations, with immutable source provenance, release-aligned comparisons, accessible data tables, and CSV/JSON exports.
-- Evaluated two past-only forecasting baselines on 135 historical targets; shipped 79 tests and Python 3.11/3.13 CI, resolving a cross-version floating-point issue that broke deterministic replay.
+- Built a GTA VI launch-attention dashboard over 4,592 public Wikimedia observations across 20 releases, with immutable source provenance, release-aligned comparisons, accessible data tables, and CSV/JSON exports.
+- Evaluated two past-only forecasting baselines on 855 historical targets; shipped 107 tests and Python 3.11/3.13 CI, resolving a cross-version floating-point issue that broke deterministic replay.
 
-The counts refer to the November 11, 2026 release snapshot. Update them only after a verified data/analysis refresh. If space allows only one bullet, use the first and link the case study.
+The counts refer to the December 28, 2026 snapshot. Update them only after a verified data/analysis refresh. If space allows only one bullet, use the first and link the case study.
 
 ## Ownership and AI assistance
 
@@ -36,8 +38,9 @@ Project owner: Anoop Ibrampur. Implementation was AI-assisted with Codex. Presen
 ## Questions worth being able to answer
 
 - **Why pageviews?** Free historical access and reproducibility. They are an attention proxy, not unique people, sales, players, or sentiment.
-- **Why is GTA VI's indexed curve unavailable at first?** The fixed baseline needs 21 dates; only 20 were observed at the cutoff. Changing the baseline after seeing the gap would change the comparison.
+- **Why does such a big launch rank only 8th?** The comparison is launch week against the week before, and 18 November alone already drew 519,632 views. The window was fixed in advance, so I kept it and explained it.
+- **What went wrong?** Daily publication stopped on 17 November because a test assumed an event would stay incomplete. The launch data was recovered on 28 December, not collected live. I moved date-dependent tests to fixed data and made late runs use the last complete day.
 - **How is leakage prevented?** A forecast for day t uses t-1 or t-7 through t-1. The descriptive trailing mean includes t and is kept separate. Tests mutate future outcomes and check earlier forecasts.
 - **Why not add an LLM?** The core tasks are collection, validation, transparent arithmetic, and visualization. Paid inference adds neither a necessary data source nor a better-evidenced conclusion here.
 - **What did CI catch?** Different float accumulation between Python versions, fixed with accurate summation and a regression example.
-- **What is still limited?** Exact-title history, three selected comparisons, the re-release/original distinction, retrospective evaluation, and no scheduled refresh.
+- **What is still limited?** Exact-title history, a hand-picked set of 19 comparisons, the re-release/original distinction, and retrospective evaluation.
