@@ -12,7 +12,7 @@ A source-linked dashboard exploring how attention changes around major game laun
 
 **Evidence:** 4,592 daily observations · 855 historical benchmark targets · 107 passing tests.
 
-**Result:** GTA VI drew 750,227 article views on launch day, 27.8 times its baseline. Its launch-week rise of 140.9% ranks 8th of 19 original launches.
+**Result:** GTA VI drew 750,227 article views on launch day, 27.8 times its baseline. It had the busiest launch week of 19 original launches; its 140.9% rise on the week before ranks 8th (ranking added after the results were known).
 
 **Stack:** Python · JavaScript · SVG · GitHub Actions.
 
@@ -38,7 +38,7 @@ Project owner: Anoop Ibrampur. Implementation was AI-assisted with Codex. Presen
 ## Questions worth being able to answer
 
 - **Why pageviews?** Free historical access and reproducibility. They are an attention proxy, not unique people, sales, players, or sentiment.
-- **Why does such a big launch rank only 8th?** The comparison is launch week against the week before, and 18 November alone already drew 519,632 views. The window was fixed in advance, so I kept it and explained it.
+- **Why does the biggest launch week rank only 8th for its rise?** The comparison is launch week against the week before, and 18 November alone already drew 519,632 views. The window was fixed in advance, so I kept it and explained it.
 - **What went wrong?** Daily publication stopped on 17 November because a test assumed an event would stay incomplete. The launch data was recovered on 28 December, not collected live. I moved date-dependent tests to fixed data and made late runs use the last complete day.
 - **How is leakage prevented?** A forecast for day t uses t-1 or t-7 through t-1. The descriptive trailing mean includes t and is kept separate. Tests mutate future outcomes and check earlier forecasts.
 - **Why not add an LLM?** The core tasks are collection, validation, transparent arithmetic, and visualization. Paid inference adds neither a necessary data source nor a better-evidenced conclusion here.

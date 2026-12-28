@@ -90,17 +90,17 @@ Refreshing local data changes files only. Pushing them updates the public source
 
 Keep public GitHub phase commits/tags separate from private Site publication. The existing `.openai/hosting.json` is local deployment identity, not a secret and not part of this public source checkpoint.
 
-## Publication outage, 17 November to 28 December 2026
+## Publication outage from 17 November 2026
 
-**Effect:** the public site stayed on data through 15 November and missed the GTA VI launch. No wrong numbers were published.
+**Effect:** from the 17 November run the public site stayed on data through 15 November, so it missed the GTA VI launch. The data was recovered and the fixes were written on 28 December; they take effect once published. No wrong numbers were published.
 
-**Main cause:** a dashboard test read the live snapshot and expected the 10 November pre-load event to have an incomplete after-window. That window completed once 16 November was observed, so from the 17 November run onward each successful refresh failed verification and was not published. The failure was reproduced locally with an unmodified checkout and an analysis date of 28 December.
+**Main cause:** a dashboard test read the live snapshot and expected the 10 November pre-load event to have an incomplete after-window. That window completed once 16 November was observed, so from the 17 November run onward each successful refresh failed verification and was not published. Confirmed locally with the original code: an analysis date of 16 November passes, and 17 November fails on that test alone.
 
 **Second cause:** GitHub started some runs just after midnight UTC, before Wikimedia had published the previous day. On 24 November and 1, 8 and 10 December the collector rejected the missing day. The 24 November run also hit a one-off GitHub Pages artifact error.
 
 **What changed**
 
-- Tests for incomplete, scheduled and future states use fixed synthetic dates. A separate test checks that every committed event follows its own evidence and coverage on any date.
+- Tests for incomplete, scheduled and future states use fixed synthetic dates. A separate test checks that every committed event follows its own evidence and coverage on any date. Simulated refreshes for 18 February and 1 March 2027, when the GTA VI comparison window is complete, pass every test.
 - When only the newest days are missing from a rolling series, publication retries at the last complete day, at most three days back. It never moves behind the published snapshot. Interior gaps, empty responses and longer delays still fail.
 - If there is nothing newer to publish, the attempt is recorded as validated with that explanation.
 

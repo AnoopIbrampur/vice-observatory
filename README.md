@@ -44,13 +44,13 @@ See the [full project plan](PROJECT_PLAN.md), [source audit](docs/SOURCE_AUDIT.m
 ## Findings so far
 
 - **Launch day was enormous.** GTA VI's article drew **750,227 views** on 19 November 2026, **27.8 times** its fixed pre-launch baseline of 26,989 a day.
-- **The launch week was typical.** Mean daily views rose **140.9%** on the week before, **8th of 19** original launches here (range 72.6% to 231.4%). 18 November alone drew 519,632 views, which lifts the "before" average. That window was fixed in advance and has not been moved. The ranking was added after the results were known.
+- **The launch week was the busiest here, but the jump was mid-pack.** It averaged **372,699 views a day**, the most of 19 original launches. That is **140.9%** above the week before, which ranks **8th** (range 72.6% to 231.4%). 18 November alone drew 519,632 views, which lifts the "before" average. That window was fixed in advance and has not been moved. The ranking was added after the results were known.
 - A yesterday-only predictor has lower full-window MAE than a trailing-week mean in all 19 historical evaluation windows. The weekly mean does better in the three-day GTA V re-release regime; the [full findings report](docs/FINDINGS.md) includes that exception and all per-game scores.
 - On GTA VI itself, yesterday's count also wins: WAPE **28.7%** versus **62.8%** over 45 of 45 fixed targets, and in all three regimes. This was scored after the counts were known and never enters the historical figures.
 
 The original rules and expanded cohort were fixed before their respective benchmark computations in the [analysis protocol](docs/ANALYSIS_PROTOCOL.md). See [Phase 2 verification](docs/PHASE_2.md). A [dated amendment](docs/ANALYSIS_PROTOCOL.md#amendment--2026-12-28--gta-vi-launch-window) covers the GTA VI scores. All scores are retrospective; none is a forecast made in advance.
 
-**Data gap:** daily publication failed from 17 November to 28 December 2026. Launch-period counts were retrieved from Wikimedia on 28 December, not collected day by day. See [what broke and what changed](docs/OPERATIONS.md#publication-outage-17-november-to-28-december-2026).
+**Data gap:** daily publication began failing on 17 November 2026. Launch-period counts were retrieved from Wikimedia on 28 December, not collected day by day. See [what broke and what changed](docs/OPERATIONS.md#publication-outage-from-17-november-2026).
 
 ## Run and reproduce
 

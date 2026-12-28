@@ -70,8 +70,8 @@ Three selected historical windows do not establish generalization across game la
 
 The sections above describe the November release and are kept as written.
 
-GTA VI launched on 19 November 2026, verified from the [publisher announcement](https://ir.take2games.com/node/32696/pdf). Its article drew 750,227 views that day, 27.8 times its fixed baseline. Mean daily views in launch week rose 140.9% on the week before, 8th of 19 original launches. The jump looks smaller than the spike because 18 November, inside the fixed "before" window, already drew 519,632 views.
+GTA VI launched on 19 November 2026, verified from the [publisher announcement](https://ir.take2games.com/node/32696/pdf). Its article drew 750,227 views that day, 27.8 times its fixed baseline. It had the busiest launch week of the 19 original launches here, at 372,699 views a day. That is 140.9% above the week before, which ranks 8th; the ranking was added after the results were known. The jump looks smaller than the spike because 18 November, inside the fixed "before" window, already drew 519,632 views.
 
 Yesterday's count beat the trailing-week mean on GTA VI too (WAPE 28.7% versus 62.8%). That was scored after the counts were known, under a [dated protocol amendment](ANALYSIS_PROTOCOL.md), and stays out of the 19-release benchmark.
 
-Daily publication was broken from 17 November to 28 December, so launch counts were recovered later rather than collected live. The cause and the fix are in [operations](OPERATIONS.md#publication-outage-17-november-to-28-december-2026).
+Daily publication broke on 17 November, so launch counts were recovered on 28 December rather than collected live. The cause and the fix are in [operations](OPERATIONS.md#publication-outage-from-17-november-2026).
