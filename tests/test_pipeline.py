@@ -57,6 +57,21 @@ class ValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(p.PipelineError, "missing day"):
             self.validate()
 
+    def test_only_a_gap_at_the_newest_end_counts_as_not_yet_published(self):
+        self.payload["items"].pop()
+        with self.assertRaises(p.NotYetPublished) as caught:
+            self.validate()
+        self.assertEqual(caught.exception.missing_days, 1)
+
+    def test_interior_gap_empty_response_and_fixed_window_gap_are_defects(self):
+        full = list(self.payload["items"])
+        for items, end_date in [([full[0], full[2]], None), ([full[0]], "2020-01-03"), ([full[2]], None)]:
+            with self.subTest(days=len(items), end_date=end_date):
+                self.payload["items"], self.definition["end_date"] = list(items), end_date
+                with self.assertRaisesRegex(p.PipelineError, "missing day") as caught:
+                    self.validate()
+                self.assertNotIsInstance(caught.exception, p.NotYetPublished)
+
     def test_duplicate_date_is_rejected_even_with_same_value(self):
         self.payload["items"].append(deepcopy(self.payload["items"][0]))
         with self.assertRaisesRegex(p.PipelineError, "Duplicate"):

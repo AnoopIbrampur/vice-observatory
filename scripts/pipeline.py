@@ -37,6 +37,14 @@ class PipelineError(ValueError):
     """A failed acquisition or violated data contract; publication is withheld."""
 
 
+class NotYetPublished(PipelineError):
+    """Only the newest requested days are absent, so an earlier cutoff may be complete."""
+
+    def __init__(self, message: str, missing_days: int):
+        super().__init__(message)
+        self.missing_days = missing_days
+
+
 def encoded(value: object) -> bytes:
     return (json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
 
@@ -223,7 +231,12 @@ def validate_payload(payload: object, config: dict, definition: dict, start: dat
     expected = {start + timedelta(days=offset) for offset in range((end - start).days + 1)}
     missing = sorted(expected - by_day.keys())
     if missing:
-        raise PipelineError(f"Incomplete {definition['id']}: {len(missing)} missing day(s), first {missing[0]}")
+        message = f"Incomplete {definition['id']}: {len(missing)} missing day(s), first {missing[0]}"
+        # A gap inside the history is a defect. A gap only at the newest end of a
+        # rolling series means Wikimedia has not published those days yet.
+        if definition["end_date"] is None and by_day and missing[0] > max(by_day):
+            raise NotYetPublished(message, len(missing))
+        raise PipelineError(message)
     return [by_day[day] for day in sorted(by_day)]
 
 

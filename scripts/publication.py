@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import argparse
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import json
 import os
 from pathlib import Path
@@ -12,6 +12,10 @@ import tempfile
 from scripts import pipeline as p
 from scripts import refresh_candidate as c
 from scripts import title_audit
+
+# GitHub can start the daily job hours late. A run just after midnight UTC asks for a
+# day Wikimedia has not published, so allow a slightly earlier, still complete, cutoff.
+MAX_SOURCE_LAG_DAYS = 3
 
 
 def record(root: Path, status: str, message: str = ""):
@@ -30,18 +34,36 @@ def record(root: Path, status: str, message: str = ""):
     return report
 
 
+def acquire(root: Path, candidate: Path, as_of):
+    """Create a candidate at the newest complete cutoff; None if nothing newer exists yet."""
+    published = p.parse_day(p.read_json(root / "data/current.json")["as_of"])
+    cutoff = as_of
+    while True:
+        try:
+            c.create(root, candidate, cutoff)
+            return cutoff
+        except p.NotYetPublished as exc:
+            cutoff -= timedelta(days=exc.missing_days)
+            if (as_of - cutoff).days > MAX_SOURCE_LAG_DAYS:
+                raise
+            if cutoff <= published:
+                return None
+
+
 def refresh(root: Path, as_of):
     try:
         with tempfile.TemporaryDirectory(prefix="vice-publication-") as temporary:
             candidate = Path(temporary) / "candidate"
-            c.create(root, candidate, as_of)
+            cutoff = acquire(root, candidate, as_of)
+            if cutoff is None:
+                return record(root, "validated", f"No newer complete day: Wikimedia had not published {as_of - timedelta(days=1)} yet.")
             # All source, derived and audit gates have passed in the isolated copy.
             # The workflow never uploads this checkout until overlay and tests finish.
             for folder in ("data", "analysis", "dist/data", "dist/analysis"):
                 shutil.copytree(candidate / folder, root / folder, dirs_exist_ok=True)
             shutil.copyfile(candidate / "dist/title-audit.json", root / "dist/title-audit.json")
             shutil.copyfile(candidate / "docs/FINDINGS.md", root / "docs/FINDINGS.md")
-        return record(root, "validated")
+        return record(root, "validated", "" if cutoff == as_of else f"Wikimedia had not published {as_of - timedelta(days=1)} yet; used the last complete day, {cutoff - timedelta(days=1)}.")
     except Exception as exc:
         record(root, "failed_retained_last_good", str(exc)[:300])
         raise

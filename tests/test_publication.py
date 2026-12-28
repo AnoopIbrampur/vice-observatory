@@ -30,6 +30,61 @@ class PublicationTests(unittest.TestCase):
             self.assertEqual(latest['status'], 'failed_retained_last_good')
             self.assertIn('upstream unavailable', latest['message'])
 
+    def seeded_root(self, temporary, published):
+        root = Path(temporary)
+        for name in ['data/current.json', 'analysis/current.json', 'dist/title-audit.json', 'dist/publication.json']:
+            path = root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(p.ROOT / name, path)
+        pointer = p.read_json(root / 'data/current.json')
+        p.atomic_write(root / 'data/current.json', p.encoded({**pointer, 'as_of': published}))
+        return root
+
+    def test_late_run_uses_the_last_complete_day(self):
+        asked = []
+
+        def create(root, candidate, as_of):
+            asked.append(as_of)
+            if as_of == date(2026, 12, 10):
+                raise p.NotYetPublished('Incomplete gta-vi: 1 missing day(s), first 2026-12-09', 1)
+            for folder in ('data', 'analysis', 'dist/data', 'dist/analysis', 'docs'):
+                (candidate / folder).mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(p.ROOT / 'dist/title-audit.json', candidate / 'dist/title-audit.json')
+            (candidate / 'docs/FINDINGS.md').write_text('candidate findings')
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = self.seeded_root(temporary, '2026-11-16')
+            (root / 'docs').mkdir()
+            with patch.object(publication.c, 'create', side_effect=create):
+                publication.refresh(root, date(2026, 12, 10))
+            latest = p.read_json(root / 'dist/publication.json')['history'][0]
+            self.assertEqual(asked, [date(2026, 12, 10), date(2026, 12, 9)])
+            self.assertEqual(latest['status'], 'validated')
+            self.assertIn('used the last complete day, 2026-12-08', latest['message'])
+            self.assertEqual((root / 'docs/FINDINGS.md').read_text(), 'candidate findings')
+
+    def test_late_run_with_nothing_newer_is_not_a_failure_and_never_goes_backwards(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = self.seeded_root(temporary, '2026-12-09')
+            before = (root / 'data/current.json').read_bytes()
+            with patch.object(publication.c, 'create', side_effect=p.NotYetPublished('not ready', 1)) as create:
+                publication.refresh(root, date(2026, 12, 10))
+            self.assertEqual(create.call_count, 1)
+            self.assertEqual((root / 'data/current.json').read_bytes(), before)
+            latest = p.read_json(root / 'dist/publication.json')['history'][0]
+            self.assertEqual(latest['status'], 'validated')
+            self.assertIn('No newer complete day', latest['message'])
+
+    def test_long_source_outage_still_fails(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = self.seeded_root(temporary, '2026-11-16')
+            with patch.object(publication.c, 'create', side_effect=p.NotYetPublished('not ready', 1)) as create:
+                with self.assertRaises(p.NotYetPublished):
+                    publication.refresh(root, date(2026, 12, 10))
+            self.assertEqual(create.call_count, publication.MAX_SOURCE_LAG_DAYS + 1)
+            latest = p.read_json(root / 'dist/publication.json')['history'][0]
+            self.assertEqual(latest['status'], 'failed_retained_last_good')
+
     def test_live_audit_covers_the_exact_cohort_and_preserves_known_warnings(self):
         audit = title_audit.verify(p.ROOT)
         self.assertEqual(len(audit['series']), 20)
