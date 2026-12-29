@@ -40,6 +40,15 @@
     {
       "analysis_id": "dd2473a7b7dd3dd2a6d174d88c793ed7729fe32bdcd2d17be516a18e4d849a1e",
       "as_of": "2026-12-28",
+      "at": "2026-12-29T00:02:51.101281+00:00",
+      "message": "No newer complete day: Wikimedia had not published 2026-12-28 yet.",
+      "run_url": "https://github.com/AnoopIbrampur/vice-observatory/actions/runs/52413445368",
+      "source_snapshot_id": "38e2ed242f4ddfa3a64c8695197c628c936bb1a2e78f03abb8f1548640d90842",
+      "status": "validated"
+    },
+    {
+      "analysis_id": "dd2473a7b7dd3dd2a6d174d88c793ed7729fe32bdcd2d17be516a18e4d849a1e",
+      "as_of": "2026-12-28",
       "at": "2026-12-28T23:52:38.868112+00:00",
       "message": "",
       "run_url": "",
