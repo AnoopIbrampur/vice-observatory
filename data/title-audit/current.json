@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-29T20:12:23.890506+00:00",
+  "checked_at": "2026-12-30T19:45:05.129008+00:00",
   "limitation": "Current redirects and title-filtered move logs are a bounded audit, not a complete historical title reconstruction. Logs can include unrelated former occupants of a title. Aliases are not merged. Counts remain exact-title pageviews.",
   "schema_version": 1,
   "series": [
@@ -9,7 +9,7 @@
       "created_at": "2022-02-11T04:11:05Z",
       "evidence": [
         {
-          "sha256": "8c891c423f6012c7b069b6f7ce1df0b51ed51c8f2a397ff6d1ed01fb5cf1cfcb",
+          "sha256": "e9deac9a7ec6244eea26cac3da576e769aab409def0572e8601645a606b6fe95",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Grand_Theft_Auto_VI&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -188,7 +188,7 @@
       "created_at": "2004-10-20T13:57:37Z",
       "evidence": [
         {
-          "sha256": "2e7178c105919136d70b6767aa6eac2e326ba226071b9f2ac3b6d31dd160e70f",
+          "sha256": "575ca4c6c720def5e52164b59929cd7ca2d7cd85cc1540fb16b76b28b3e1cd75",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Grand_Theft_Auto_V&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -295,7 +295,7 @@
       "created_at": "2016-10-17T20:08:39Z",
       "evidence": [
         {
-          "sha256": "6158c527b175b88b91efcf6e496a50723cff95f8f0ee85e59131ac81f5b191b0",
+          "sha256": "a47d9f6515b72e59aa8a427fb2d87cdb9bfae3f8cb95cfa5c36630fcf5305f52",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Red_Dead_Redemption_2&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -387,7 +387,7 @@
       "created_at": "2012-08-11T04:09:41Z",
       "evidence": [
         {
-          "sha256": "178bfc8ffd566acc08c70afb30a36cd75f2fe1a4db71632e95a421797c184518",
+          "sha256": "54611e728dfc51ae347a4a0cf72ef18c0d70cacfc1ae8d4ed0f595197de0718f",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Cyberpunk_2077&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -430,7 +430,7 @@
       "created_at": "2019-06-09T21:22:10Z",
       "evidence": [
         {
-          "sha256": "d2c75b35c80d99d32ddcace86f573ad0dd22b7b8c186d2f91f1e8e311ed8dd28",
+          "sha256": "c2fd3fe82c6ec5142e238a1b2d55a8b76e434ae3376179087e7ba82e4c998044",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Elden_Ring&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -733,7 +733,7 @@
       "created_at": "2018-06-12T16:22:10Z",
       "evidence": [
         {
-          "sha256": "707ac509901cb5e1a8e1a1359509cc491c5eccfe4dfe3bacc6b84d0f1b0e35c7",
+          "sha256": "394a5287ab0984edcbdb13f3144e6e13dbb58337a14e4b5c0ba3a7def2d2ee19",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Super_Smash_Bros._Ultimate&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -856,7 +856,7 @@
       "created_at": "2015-06-16T02:40:06Z",
       "evidence": [
         {
-          "sha256": "5d3372051e118b1122aa83588431bda0ee9d2ad184186a72a283a9e24737cb46",
+          "sha256": "be6f943a73b84c32e272c43559b0e5fbeb4f8ea79f1f360d6395add0e5dc2fd7",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Horizon_Zero_Dawn&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -889,7 +889,7 @@
       "created_at": "2020-06-11T21:11:43Z",
       "evidence": [
         {
-          "sha256": "855041796c8daeef03b7ee572cc50a0413fdc5c0c04724844a50119ffa318df8",
+          "sha256": "0eb1839b87cf9019d7938e071d7b1f1cfed0d6f610fdf8f52bab2cde03719a81",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Horizon_Forbidden_West&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -958,7 +958,7 @@
       "created_at": "2016-06-14T19:06:41Z",
       "evidence": [
         {
-          "sha256": "2835fc6a41b914264d7d45983c510fbf940c5eec8d5d905a04928cffd0c5e7e7",
+          "sha256": "abc3e4c944356bec7a9d80ee5b5f10d3ffe31ecf0f8b8c0a32b8a7d26cf500b1",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=God_of_War_%282018_video_game%29&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -1049,7 +1049,7 @@
       "created_at": "2016-06-19T08:51:11Z",
       "evidence": [
         {
-          "sha256": "9f926835e1f037f8a219031326a46fe6d3e686173bb159a6dde7aa3c31dd0cc4",
+          "sha256": "7fef85166e6a7b3572386eed3a9d86339218fe4fccba59a338ffab6d100daf83",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Spider-Man_%282018_video_game%29&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -1163,7 +1163,7 @@
       "created_at": "2016-12-03T19:42:06Z",
       "evidence": [
         {
-          "sha256": "762b8046c61c82fa480457de17b77cf6267688f3ef5fce9aac85e95a30688441",
+          "sha256": "ee41b762fce82e20bd1e2e306077db3e0e4d7dc874b8a3def630ce153fdfe61f",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=The_Last_of_Us_Part_II&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -1215,7 +1215,7 @@
       "created_at": "2016-06-14T02:14:17Z",
       "evidence": [
         {
-          "sha256": "de136f80bcb87b69cddd068128c4e8156c200b76a506753ce93783b096ff341a",
+          "sha256": "68ce8ff5cf4f167b332a846999166f929123c1cc81e0a841b259022d9c007705",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Death_Stranding&prop=info%7Credirects&rdlimit=500"
         },
         {

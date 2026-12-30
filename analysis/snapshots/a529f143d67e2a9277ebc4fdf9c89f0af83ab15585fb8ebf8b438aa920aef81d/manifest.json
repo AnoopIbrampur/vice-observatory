@@ -1,0 +1,24 @@
+{
+  "as_of": "2026-12-30",
+  "baseline_relative_days": [
+    -28,
+    -8
+  ],
+  "benchmark_relative_days": [
+    -14,
+    30
+  ],
+  "comparison_relative_days": [
+    -90,
+    90
+  ],
+  "engine_sha256": "839dc87d77f4aa110981a4b411c272d36b2cc688a26eb3f036f3056a705dbe67",
+  "methods": [
+    "yesterday",
+    "trailing_week"
+  ],
+  "protocol_path": "docs/ANALYSIS_PROTOCOL.md",
+  "protocol_sha256": "81f609fc48de20b7ecf5a083f4ece2c34775eb443c8ed011486cc36878b7de8d",
+  "schema_version": 1,
+  "source_snapshot_id": "396279fbf207f001bb8f362f0d812c2a631f1d91dc0d33770ded78861919c276"
+}
