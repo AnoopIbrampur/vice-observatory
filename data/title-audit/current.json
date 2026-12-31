@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-30T19:45:05.129008+00:00",
+  "checked_at": "2026-12-31T20:00:14.204406+00:00",
   "limitation": "Current redirects and title-filtered move logs are a bounded audit, not a complete historical title reconstruction. Logs can include unrelated former occupants of a title. Aliases are not merged. Counts remain exact-title pageviews.",
   "schema_version": 1,
   "series": [
@@ -9,7 +9,7 @@
       "created_at": "2022-02-11T04:11:05Z",
       "evidence": [
         {
-          "sha256": "e9deac9a7ec6244eea26cac3da576e769aab409def0572e8601645a606b6fe95",
+          "sha256": "5cc09f229ed1007d5bdabfc2608e93be423fa491b4ea4a4c80b08df2c421089a",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Grand_Theft_Auto_VI&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -188,7 +188,7 @@
       "created_at": "2004-10-20T13:57:37Z",
       "evidence": [
         {
-          "sha256": "575ca4c6c720def5e52164b59929cd7ca2d7cd85cc1540fb16b76b28b3e1cd75",
+          "sha256": "3fd115a55f7e180d0cb490baad17834e0dfb616d7ce941d8b59d09140c84b47c",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Grand_Theft_Auto_V&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -295,7 +295,7 @@
       "created_at": "2016-10-17T20:08:39Z",
       "evidence": [
         {
-          "sha256": "a47d9f6515b72e59aa8a427fb2d87cdb9bfae3f8cb95cfa5c36630fcf5305f52",
+          "sha256": "12e901b6fafa8199aa883d1525397454b1768fc2641d7a91c89021d60181985b",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Red_Dead_Redemption_2&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -387,7 +387,7 @@
       "created_at": "2012-08-11T04:09:41Z",
       "evidence": [
         {
-          "sha256": "54611e728dfc51ae347a4a0cf72ef18c0d70cacfc1ae8d4ed0f595197de0718f",
+          "sha256": "5107472b975461746168463146b3ae4fac1eab7bdaaf2bd76603cec09ab12e6d",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Cyberpunk_2077&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -500,7 +500,7 @@
       "created_at": "2017-01-13T04:35:30Z",
       "evidence": [
         {
-          "sha256": "98ae41b5d9c75178e4a70a047228c16e173696033bc65f56978cb8cea84917e0",
+          "sha256": "b8b26582f3ef9bb876085dd8a427aad28f24be81c0c77ed6cd4f40f51b991bcc",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Super_Mario_Odyssey&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -557,7 +557,7 @@
       "created_at": "2011-07-04T20:30:04Z",
       "evidence": [
         {
-          "sha256": "1124c153b1877d6a2af0284bb8a0994d69881cbdf06dac5fca3a426adb3c6ad5",
+          "sha256": "164c3ffc9b78329147f91b882c1d73aa917179be9a1ea59d026acf0dd15e8e0e",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=The_Legend_of_Zelda%3A_Breath_of_the_Wild&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -682,7 +682,7 @@
       "created_at": "2019-06-11T16:47:29Z",
       "evidence": [
         {
-          "sha256": "2e9902832fce00ff6ee131f87ab97443f3797312aafd451dd2721f658bcff78d",
+          "sha256": "d99bff33159a7fcd337bfd71c78826564519d1305ac31ed32a8045bb91a68663",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Animal_Crossing%3A_New_Horizons&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -733,7 +733,7 @@
       "created_at": "2018-06-12T16:22:10Z",
       "evidence": [
         {
-          "sha256": "394a5287ab0984edcbdb13f3144e6e13dbb58337a14e4b5c0ba3a7def2d2ee19",
+          "sha256": "8fe36e3c9fd6edd99308083595928b8886ee467b2e12c2381c0b67bdd7098a6f",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Super_Smash_Bros._Ultimate&prop=info%7Credirects&rdlimit=500"
         },
         {
