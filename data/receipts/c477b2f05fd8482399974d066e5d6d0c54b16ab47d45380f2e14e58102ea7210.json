@@ -1,0 +1,16 @@
+{
+  "byte_count": 180781,
+  "fetched_at": "2027-01-01T20:08:11.997755+00:00",
+  "http_status": 200,
+  "payload_sha256": "108ad83023d1f049b3f00dded66128b46c71984d8c1fb7e2d36b50169e93ff76",
+  "raw_path": "raw/108ad83023d1f049b3f00dded66128b46c71984d8c1fb7e2d36b50169e93ff76.json",
+  "requested_end": "2026-12-31",
+  "requested_start": "2023-11-01",
+  "response_headers": {
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 01 Jan 2027 20:08:11 GMT",
+    "etag": "W/\"20-da39a3ee5e6b4b0d3255bfef95601890afd80709\""
+  },
+  "schema_version": 1,
+  "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/Grand_Theft_Auto_VI/daily/2023110100/2026123100"
+}

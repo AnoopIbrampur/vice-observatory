@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-31T20:00:14.204406+00:00",
+  "checked_at": "2027-01-01T20:08:27.329116+00:00",
   "limitation": "Current redirects and title-filtered move logs are a bounded audit, not a complete historical title reconstruction. Logs can include unrelated former occupants of a title. Aliases are not merged. Counts remain exact-title pageviews.",
   "schema_version": 1,
   "series": [
@@ -9,7 +9,7 @@
       "created_at": "2022-02-11T04:11:05Z",
       "evidence": [
         {
-          "sha256": "5cc09f229ed1007d5bdabfc2608e93be423fa491b4ea4a4c80b08df2c421089a",
+          "sha256": "a9a1fbd118c8c4e88b9e7400c077d68ce7363af32945f93ba305d52c06307c4b",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Grand_Theft_Auto_VI&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -48,6 +48,7 @@
         "Danica Howard",
         "Draft:Grand Theft Auto VI",
         "Draft:Grand Theft Auto VI Leaks",
+        "Draft:Mandy (Grand Theft Auto)",
         "Draft:Untitled Grand Theft Auto game",
         "Dre'Quan",
         "Dre'Quan Priest",
@@ -106,6 +107,7 @@
         "List of characters in Grand Theft Auto VI",
         "Lucia and Jason",
         "Lummox County",
+        "Mandy (Grand Theft Auto)",
         "Mariana County",
         "Mia Caminos",
         "Michael Wiafe",
@@ -188,7 +190,7 @@
       "created_at": "2004-10-20T13:57:37Z",
       "evidence": [
         {
-          "sha256": "3fd115a55f7e180d0cb490baad17834e0dfb616d7ce941d8b59d09140c84b47c",
+          "sha256": "f4bba749da503a55c34abd816fdb75913739f062bfb659c30fe6c9280894a925",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Grand_Theft_Auto_V&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -387,7 +389,7 @@
       "created_at": "2012-08-11T04:09:41Z",
       "evidence": [
         {
-          "sha256": "5107472b975461746168463146b3ae4fac1eab7bdaaf2bd76603cec09ab12e6d",
+          "sha256": "0d60701f251189b1328ccd2a00b132074f376e9fae368d93554e4fd5daf2770a",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Cyberpunk_2077&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -430,7 +432,7 @@
       "created_at": "2019-06-09T21:22:10Z",
       "evidence": [
         {
-          "sha256": "c2fd3fe82c6ec5142e238a1b2d55a8b76e434ae3376179087e7ba82e4c998044",
+          "sha256": "09213e1b66f5f276664d114ea0188ef3c06a217a0dde7bd23d5db7e2a48bdb4a",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Elden_Ring&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -500,7 +502,7 @@
       "created_at": "2017-01-13T04:35:30Z",
       "evidence": [
         {
-          "sha256": "b8b26582f3ef9bb876085dd8a427aad28f24be81c0c77ed6cd4f40f51b991bcc",
+          "sha256": "183b0204b19090e1508856eb25b444aa6cac403c6905923b58a75f82df2e7c50",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Super_Mario_Odyssey&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -682,7 +684,7 @@
       "created_at": "2019-06-11T16:47:29Z",
       "evidence": [
         {
-          "sha256": "d99bff33159a7fcd337bfd71c78826564519d1305ac31ed32a8045bb91a68663",
+          "sha256": "a4d39207c8b61050704760b90f4f10c50b0adf86ea372cba4bf3ef4326e17305",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Animal_Crossing%3A_New_Horizons&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -733,7 +735,7 @@
       "created_at": "2018-06-12T16:22:10Z",
       "evidence": [
         {
-          "sha256": "8fe36e3c9fd6edd99308083595928b8886ee467b2e12c2381c0b67bdd7098a6f",
+          "sha256": "2445ecff9d5fe040845165b53b321350e11ffea4bed9cfe8534b8851e6ffa9e9",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Super_Smash_Bros._Ultimate&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -792,7 +794,7 @@
       "created_at": "2021-02-17T22:50:47Z",
       "evidence": [
         {
-          "sha256": "c642b792977868ce43cf3b8d0c770d324cbb8667261cef5119858e45a40f9a87",
+          "sha256": "4c60f82d9ab72bf9f7fece3dd8f9447830fff94c1eb39acca2fa422da19e0f0f",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Splatoon_3&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -856,7 +858,7 @@
       "created_at": "2015-06-16T02:40:06Z",
       "evidence": [
         {
-          "sha256": "be6f943a73b84c32e272c43559b0e5fbeb4f8ea79f1f360d6395add0e5dc2fd7",
+          "sha256": "4b0dc87748ab650ff8812d7885a83a09bf35713e3711b9ab0f3d0692d8b9b254",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Horizon_Zero_Dawn&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -889,7 +891,7 @@
       "created_at": "2020-06-11T21:11:43Z",
       "evidence": [
         {
-          "sha256": "0eb1839b87cf9019d7938e071d7b1f1cfed0d6f610fdf8f52bab2cde03719a81",
+          "sha256": "48a9ec22c10106bcf61d55413f5e6db9001d0dcb58eb8ac747c6a4aeb6fbe421",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=Horizon_Forbidden_West&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -958,7 +960,7 @@
       "created_at": "2016-06-14T19:06:41Z",
       "evidence": [
         {
-          "sha256": "abc3e4c944356bec7a9d80ee5b5f10d3ffe31ecf0f8b8c0a32b8a7d26cf500b1",
+          "sha256": "e53b3f16cad011ea7ae34c38738fd139d3c11c211447f7a2362c818731a97d3e",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=God_of_War_%282018_video_game%29&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -995,7 +997,7 @@
       "created_at": "2020-09-16T20:57:07Z",
       "evidence": [
         {
-          "sha256": "7220baa60e8c861f6ae60f7075b2a9a6ebc77f4c4bf9d8ee8cefb7f8951d5098",
+          "sha256": "c93c57052b7aae09d46a0653dc4914deb45650346e16fa5c14eb5394328181d8",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=God_of_War_Ragnar%C3%B6k&prop=info%7Credirects&rdlimit=500"
         },
         {
@@ -1163,7 +1165,7 @@
       "created_at": "2016-12-03T19:42:06Z",
       "evidence": [
         {
-          "sha256": "ee41b762fce82e20bd1e2e306077db3e0e4d7dc874b8a3def630ce153fdfe61f",
+          "sha256": "14789858a27ba8807fd507750dd6697d119c200d5b1a564d092be377772d1420",
           "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&titles=The_Last_of_Us_Part_II&prop=info%7Credirects&rdlimit=500"
         },
         {

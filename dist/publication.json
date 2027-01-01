@@ -1,42 +1,51 @@
 {
   "analysis_pointer": {
-    "analysis_id": "e7bdcab0a480acb321a9c034348a959e6087721d5258be0c850b40b2f53c77af",
-    "as_of": "2026-12-31",
+    "analysis_id": "d864731c2d092f925e382b8ad69348ffe7c32eff4fe5d801bf521c08f523cd8e",
+    "as_of": "2027-01-01",
     "files": {
-      "analysis.json": "snapshots/e7bdcab0a480acb321a9c034348a959e6087721d5258be0c850b40b2f53c77af/analysis.json",
-      "comparisons.csv": "snapshots/e7bdcab0a480acb321a9c034348a959e6087721d5258be0c850b40b2f53c77af/comparisons.csv",
-      "findings.md": "snapshots/e7bdcab0a480acb321a9c034348a959e6087721d5258be0c850b40b2f53c77af/findings.md",
-      "manifest.json": "snapshots/e7bdcab0a480acb321a9c034348a959e6087721d5258be0c850b40b2f53c77af/manifest.json",
-      "predictions.csv": "snapshots/e7bdcab0a480acb321a9c034348a959e6087721d5258be0c850b40b2f53c77af/predictions.csv",
-      "protocol.md": "snapshots/e7bdcab0a480acb321a9c034348a959e6087721d5258be0c850b40b2f53c77af/protocol.md"
+      "analysis.json": "snapshots/d864731c2d092f925e382b8ad69348ffe7c32eff4fe5d801bf521c08f523cd8e/analysis.json",
+      "comparisons.csv": "snapshots/d864731c2d092f925e382b8ad69348ffe7c32eff4fe5d801bf521c08f523cd8e/comparisons.csv",
+      "findings.md": "snapshots/d864731c2d092f925e382b8ad69348ffe7c32eff4fe5d801bf521c08f523cd8e/findings.md",
+      "manifest.json": "snapshots/d864731c2d092f925e382b8ad69348ffe7c32eff4fe5d801bf521c08f523cd8e/manifest.json",
+      "predictions.csv": "snapshots/d864731c2d092f925e382b8ad69348ffe7c32eff4fe5d801bf521c08f523cd8e/predictions.csv",
+      "protocol.md": "snapshots/d864731c2d092f925e382b8ad69348ffe7c32eff4fe5d801bf521c08f523cd8e/protocol.md"
     },
     "files_sha256": {
-      "analysis.json": "c455cba09d780470be59268efe4feb532c3759ed590072b4f6fceb52e6ebed8f",
-      "comparisons.csv": "84ce42240c79a8474ac0924d33e4f1f684d2f39639bb37abc469554675a51583",
-      "findings.md": "dd7352b9e4b04b3ce8d3e53a32717e8ba9dc2ce6456ba5fb09ea9d0da3fe70b7",
-      "manifest.json": "e7bdcab0a480acb321a9c034348a959e6087721d5258be0c850b40b2f53c77af",
+      "analysis.json": "c7eba916076215f451bbdc1c78996aadc7ea47db9a48e135df497779beb116d3",
+      "comparisons.csv": "69428543db9b93960a8fa4e321a62847a022a20712f430f9180b6ee0ea1bc174",
+      "findings.md": "9e0a6e7d638e013f9eff1f880f881d4ec53a9d6925a57ead4cc6c754bc10feed",
+      "manifest.json": "d864731c2d092f925e382b8ad69348ffe7c32eff4fe5d801bf521c08f523cd8e",
       "predictions.csv": "ab8c31658deff7084b28e1152da51be79c9b0731c46c182096d5a75474eea2a2",
       "protocol.md": "81f609fc48de20b7ecf5a083f4ece2c34775eb443c8ed011486cc36878b7de8d"
     },
     "schema_version": 1,
-    "source_snapshot_id": "29ed505f7c89069a8fad2b2e07ea2c1681d1f5d7222d61295a58a52935ed1f80"
+    "source_snapshot_id": "1d5559e613b813514cb6ecd4a15ed31d001f9aa53c23ba77153dfe546b6c3a5b"
   },
   "data_pointer": {
-    "as_of": "2026-12-31",
-    "csv": "snapshots/29ed505f7c89069a8fad2b2e07ea2c1681d1f5d7222d61295a58a52935ed1f80/views.csv",
-    "dataset": "snapshots/29ed505f7c89069a8fad2b2e07ea2c1681d1f5d7222d61295a58a52935ed1f80/dataset.json",
+    "as_of": "2027-01-01",
+    "csv": "snapshots/1d5559e613b813514cb6ecd4a15ed31d001f9aa53c23ba77153dfe546b6c3a5b/views.csv",
+    "dataset": "snapshots/1d5559e613b813514cb6ecd4a15ed31d001f9aa53c23ba77153dfe546b6c3a5b/dataset.json",
     "files_sha256": {
-      "dataset.json": "3ca1bcd2c41cea5688f74f4000adf7627ddc44077a1070ab03aed7081f5071ed",
-      "health.json": "d8c30ce7f465740808a6039bd64e7a5a3f9243ecd9b1fbb9acf217de7e49d91c",
-      "manifest.json": "29ed505f7c89069a8fad2b2e07ea2c1681d1f5d7222d61295a58a52935ed1f80",
-      "views.csv": "e406cde1e43e4d4214ffecd8284cd558992f29879ff106724bfb3923d573661f"
+      "dataset.json": "636178c36761a40bac784d30ae5dcf4e27af110060f4c375b874cc6ba4cf8a9c",
+      "health.json": "252e2c2f7581caf408c4f553ac380e92afbdd97cd4d67327b5e7bcb1bf74096a",
+      "manifest.json": "1d5559e613b813514cb6ecd4a15ed31d001f9aa53c23ba77153dfe546b6c3a5b",
+      "views.csv": "76996b744b1bc7e51f680a0b31ea545037803a5abfb16a8d248fedc580cdecc6"
     },
-    "health": "snapshots/29ed505f7c89069a8fad2b2e07ea2c1681d1f5d7222d61295a58a52935ed1f80/health.json",
-    "manifest": "snapshots/29ed505f7c89069a8fad2b2e07ea2c1681d1f5d7222d61295a58a52935ed1f80/manifest.json",
+    "health": "snapshots/1d5559e613b813514cb6ecd4a15ed31d001f9aa53c23ba77153dfe546b6c3a5b/health.json",
+    "manifest": "snapshots/1d5559e613b813514cb6ecd4a15ed31d001f9aa53c23ba77153dfe546b6c3a5b/manifest.json",
     "schema_version": 1,
-    "snapshot_id": "29ed505f7c89069a8fad2b2e07ea2c1681d1f5d7222d61295a58a52935ed1f80"
+    "snapshot_id": "1d5559e613b813514cb6ecd4a15ed31d001f9aa53c23ba77153dfe546b6c3a5b"
   },
   "history": [
+    {
+      "analysis_id": "d864731c2d092f925e382b8ad69348ffe7c32eff4fe5d801bf521c08f523cd8e",
+      "as_of": "2027-01-01",
+      "at": "2027-01-01T20:08:28.067035+00:00",
+      "message": "",
+      "run_url": "https://github.com/AnoopIbrampur/vice-observatory/actions/runs/53192670608",
+      "source_snapshot_id": "1d5559e613b813514cb6ecd4a15ed31d001f9aa53c23ba77153dfe546b6c3a5b",
+      "status": "validated"
+    },
     {
       "analysis_id": "e7bdcab0a480acb321a9c034348a959e6087721d5258be0c850b40b2f53c77af",
       "as_of": "2026-12-31",
@@ -193,5 +202,5 @@
   ],
   "schedule": "Daily at 12:23 UTC (GitHub may delay scheduled jobs)",
   "schema_version": 1,
-  "title_audit_sha256": "d4aae3f40b25313cca91c21c963d13f447e8c4e303664211b236560c0e87cd00"
+  "title_audit_sha256": "ffe5e1dece61c973165836ded0a851498217d5c2ee495980ac1205f854b07525"
 }

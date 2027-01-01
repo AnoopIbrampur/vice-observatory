@@ -1,6 +1,6 @@
 # Phase 2 findings and retrospective benchmark
 
-Analysis date: 2026-12-31 (UTC; current day excluded). Source snapshot: `29ed505f7c89069a8fad2b2e07ea2c1681d1f5d7222d61295a58a52935ed1f80`.
+Analysis date: 2027-01-01 (UTC; current day excluded). Source snapshot: `1d5559e613b813514cb6ecd4a15ed31d001f9aa53c23ba77153dfe546b6c3a5b`.
 
 Generated from verified saved observations under the fixed [analysis protocol](https://github.com/AnoopIbrampur/vice-observatory/blob/main/docs/ANALYSIS_PROTOCOL.md). Exact protocol bytes are archived alongside each analysis snapshot. This is descriptive analysis and a retrospective benchmark, not a prospective forecast record.
 
@@ -10,7 +10,7 @@ The latest value and week change below refer to each series' own final observed 
 
 | Series | Last observed | Daily views | Trailing 7-day mean | Change vs previous complete 7 days |
 | --- | --- | ---: | ---: | ---: |
-| Grand Theft Auto VI | 2026-12-30 | 25,453 | 26,137.4 | -14.7% |
+| Grand Theft Auto VI | 2026-12-31 | 25,216 | 25,711.9 | -14.3% |
 | GTA V · 2022 console re-release | 2022-06-13 | 4,124 | 4,720.6 | 7.9% |
 | Red Dead Redemption 2 | 2019-01-24 | 11,805 | 13,517.6 | -12.3% |
 | Cyberpunk 2077 | 2021-03-10 | 5,294 | 5,533.0 | -4.5% |
@@ -31,7 +31,7 @@ The latest value and week change below refer to each series' own final observed 
 | The Last of Us Part II | 2020-09-17 | 6,750 | 6,315.9 | -7.6% |
 | Death Stranding | 2020-02-06 | 5,326 | 5,464.0 | 2.2% |
 
-GTA VI's complete-week comparison uses 2026-12-24 through 2026-12-30 against 2026-12-17 through 2026-12-23. It measures attention to this article only.
+GTA VI's complete-week comparison uses 2026-12-25 through 2026-12-31 against 2026-12-18 through 2026-12-24. It measures attention to this article only.
 
 ## Release comparison availability
 
@@ -60,7 +60,7 @@ Index = 100 × daily views / mean views on release-relative days -28 through -8 
 | The Last of Us Part II | 2020-06-19 (released) | original_launch | 21/21 | 15,778.2 | available |
 | Death Stranding | 2019-11-08 (released) | original_launch | 21/21 | 14,407.4 | available |
 
-GTA VI has 49 unobserved future dates in the fixed -90 to +90 comparison range. They contain nulls, not extrapolated values.
+GTA VI has 48 unobserved future dates in the fixed -90 to +90 comparison range. They contain nulls, not extrapolated values.
 
 ## Event-window associations
 
